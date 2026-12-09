@@ -1,0 +1,17 @@
+Table identity.class_members [
+  role: 'factless-fact',
+  grain: 'One row per student membership in a class',
+  purpose: 'Connects students to classes without duplicating account data',
+  decisions: 'The class and student pair is the primary key',
+  open_questions: 'Confirm whether a student can join more than one class in the same school year'
+] {
+  Note: 'Student membership in a class'
+
+  class_id   UUID      [foreign_key: 'true', not null]
+  student_id UUID      [foreign_key: 'true', not null]
+  joined_at  TIMESTAMP [not null, default: `now()`]
+
+  indexes {
+    (class_id, student_id) [pk]
+  }
+}

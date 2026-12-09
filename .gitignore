@@ -6,3 +6,13 @@
 .agents/
 .env.omni
 .omni/collector.json
+/C_APPLICATION_SOURCE/backend/data/student-unit-progress.json
+/C_APPLICATION_SOURCE/backend/data/student-unit-progress.*.tmp
+
+# ERD Studio AI coding harness (auto-generated, safe to remove)
+.github/copilot/settings.local.json
+.github/copilot/hooks/erd-studio-enforce-skill.sh
+.claude/skills/erd-studio/
+.claude/skills/erd-studio-setup/
+.codex/hooks.json
+.codex/hooks/erd-studio-enforce-skill.sh

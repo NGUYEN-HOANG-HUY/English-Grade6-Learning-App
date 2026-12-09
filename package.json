@@ -1,0 +1,14 @@
+{
+  "name": "linguaflow-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared entry points for the LinguaFlow group application",
+  "scripts": {
+    "start": "node Nhom2_QLDACNTT/app/server.mjs",
+    "dev": "node Nhom2_QLDACNTT/app/server.mjs",
+    "test": "npm --prefix Nhom2_QLDACNTT/app test",
+    "test:e2e": "npm --prefix Nhom2_QLDACNTT/app run test:e2e",
+    "legacy:start": "npm --prefix C_APPLICATION_SOURCE/backend run legacy:dev",
+    "legacy:smoke": "npm --prefix C_APPLICATION_SOURCE/backend run smoke"
+  }
+}

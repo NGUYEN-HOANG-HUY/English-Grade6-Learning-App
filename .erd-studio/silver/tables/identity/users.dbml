@@ -1,0 +1,19 @@
+Table identity.users [
+  role: 'domain-dim',
+  grain: 'One row per user account',
+  purpose: 'Stores the minimum account identity needed by the application',
+  decisions: 'Pseudonym supports data minimization in AI and analytics contexts',
+  open_questions: 'Confirm the final password hashing and account recovery policy'
+] {
+  Note: 'User accounts for students, teachers, parents and administrators'
+
+  id            UUID          [pk, not null, default: `gen_random_uuid()`]
+  username      VARCHAR(50)   [natural_key: 'true', not null, unique]
+  email         "VARCHAR(255)" [unique]
+  password_hash VARCHAR(255)  [not null]
+  role_id       INTEGER       [foreign_key: 'true', not null]
+  display_name  VARCHAR(100)  [not null]
+  pseudonym     VARCHAR(20)   [not null, unique, note: 'Safe identifier for AI context and analytics']
+  is_active     BOOLEAN       [not null, default: `true`]
+  created_at    TIMESTAMP     [not null, default: `now()`]
+}

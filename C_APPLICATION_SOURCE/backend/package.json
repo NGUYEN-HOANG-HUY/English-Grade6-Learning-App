@@ -1,0 +1,13 @@
+{
+  "name": "linguaflow-backend-skeleton",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Dependency-free walking skeleton for the LinguaFlow API",
+  "scripts": {
+    "dev": "node ../../Nhom2_QLDACNTT/app/server.mjs",
+    "start": "node ../../Nhom2_QLDACNTT/app/server.mjs",
+    "legacy:dev": "node src/server.mjs",
+    "smoke": "node scripts/smoke-check.mjs"
+  }
+}

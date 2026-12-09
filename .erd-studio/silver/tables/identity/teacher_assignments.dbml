@@ -1,0 +1,16 @@
+Table identity.teacher_assignments [
+  role: 'factless-fact',
+  grain: 'One row per teacher assignment to a class',
+  purpose: 'Limits teacher access to classes assigned by the school',
+  decisions: 'The class and teacher pair is the primary key',
+  open_questions: 'Confirm whether assignment dates are required for the MVP'
+] {
+  Note: 'Teacher assignment to a class'
+
+  class_id  UUID [foreign_key: 'true', not null]
+  teacher_id UUID [foreign_key: 'true', not null]
+
+  indexes {
+    (class_id, teacher_id) [pk]
+  }
+}

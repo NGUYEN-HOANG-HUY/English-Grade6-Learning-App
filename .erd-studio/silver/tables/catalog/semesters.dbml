@@ -1,0 +1,21 @@
+Table catalog.semesters [
+  role: 'domain-dim',
+  grain: 'One row per semester within an academic year',
+  purpose: 'Separates semester 1 and semester 2 for reporting and scheduling',
+  decisions: 'A semester has an explicit order and date range',
+  open_questions: 'Confirm whether the school uses a third reporting period'
+] {
+  Note: 'SEMESTER_1 defaults to textbook volume T1; SEMESTER_2 defaults to T2'
+
+  id              UUID        [pk, not null, default: `gen_random_uuid()`]
+  academic_year_id UUID       [foreign_key: 'true', not null]
+  code            VARCHAR(16) [not null]
+  name            VARCHAR(40) [not null]
+  order_no        SMALLINT    [not null]
+  starts_on       DATE        [not null]
+  ends_on         DATE        [not null]
+
+  indexes {
+    (academic_year_id, code) [unique]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "unit": "G6.U01",
+    "curriculum_version": "A",
+    "status": "DRAFT — chờ GV duyệt",
+    "authored_by": "Nhóm LinguaFlow (câu ví dụ và câu hỏi do nhóm tự viết, không chép SGK)",
+    "created": "2026-12-01"
+  },
+  "vocabulary": [
+    { "stable_key": "G6.U01.V01", "lesson": "L1", "word": "uniform", "ipa": "/ˈjuːnɪfɔːm/", "meaning_vi": "đồng phục", "example_en": "We wear a blue uniform on Mondays." },
+    { "stable_key": "G6.U01.V02", "lesson": "L1", "word": "compass", "ipa": "/ˈkʌmpəs/", "meaning_vi": "com-pa", "example_en": "I draw a circle with my compass." },
+    { "stable_key": "G6.U01.V03", "lesson": "L1", "word": "calculator", "ipa": "/ˈkælkjuleɪtə(r)/", "meaning_vi": "máy tính cầm tay", "example_en": "Can I borrow your calculator?" },
+    { "stable_key": "G6.U01.V04", "lesson": "L2", "word": "homework", "ipa": "/ˈhəʊmwɜːk/", "meaning_vi": "bài tập về nhà", "example_en": "She does her homework after dinner." },
+    { "stable_key": "G6.U01.V05", "lesson": "L2", "word": "science", "ipa": "/ˈsaɪəns/", "meaning_vi": "môn khoa học", "example_en": "We study science on Tuesdays." },
+    { "stable_key": "G6.U01.V06", "lesson": "L2", "word": "classmate", "ipa": "/ˈklɑːsmeɪt/", "meaning_vi": "bạn cùng lớp", "example_en": "My classmate sits next to me." },
+    { "stable_key": "G6.U01.V07", "lesson": "L4", "word": "playground", "ipa": "/ˈpleɪɡraʊnd/", "meaning_vi": "sân chơi", "example_en": "They play football in the playground." },
+    { "stable_key": "G6.U01.V08", "lesson": "L5", "word": "boarding school", "ipa": "/ˈbɔːdɪŋ skuːl/", "meaning_vi": "trường nội trú", "example_en": "Students live and study at a boarding school." }
+  ],
+  "exercises": [
+    {
+      "stable_key": "G6.U01.L3.E01",
+      "lesson": "L3",
+      "title": "Present simple – he/she/it",
+      "kind": "QUIZ",
+      "skill": "GRAMMAR",
+      "cefr_level": "A1",
+      "pass_percent": 70,
+      "questions": [
+        {
+          "stable_key": "Q01",
+          "type": "FILL_BLANK",
+          "knowledge_point": "present_simple_3rd_person",
+          "prompt": "Lan ___ (go) to school by bike every day.",
+          "accepted_answers": ["goes"],
+          "explanation_vi": "Chủ ngữ Lan là ngôi thứ ba số ít; go tận cùng bằng o nên thêm -es → goes."
+        },
+        {
+          "stable_key": "Q02",
+          "type": "SINGLE_CHOICE",
+          "knowledge_point": "present_simple_neg_question",
+          "prompt": "___ your brother like music?",
+          "options": [
+            { "label": "Do", "is_correct": false },
+            { "label": "Does", "is_correct": true },
+            { "label": "Is", "is_correct": false },
+            { "label": "Are", "is_correct": false }
+          ],
+          "explanation_vi": "your brother là ngôi thứ ba số ít, câu hỏi hiện tại đơn dùng Does + động từ nguyên mẫu."
+        },
+        {
+          "stable_key": "Q03",
+          "type": "FILL_BLANK",
+          "knowledge_point": "present_simple_3rd_person",
+          "prompt": "My teacher ___ (watch) the news every evening.",
+          "accepted_answers": ["watches"],
+          "explanation_vi": "watch tận cùng bằng ch nên thêm -es → watches."
+        },
+        {
+          "stable_key": "Q04",
+          "type": "SINGLE_CHOICE",
+          "knowledge_point": "present_continuous",
+          "prompt": "Look! The students ___ in the playground.",
+          "options": [
+            { "label": "play", "is_correct": false },
+            { "label": "plays", "is_correct": false },
+            { "label": "are playing", "is_correct": true },
+            { "label": "is playing", "is_correct": false }
+          ],
+          "explanation_vi": "Look! là dấu hiệu việc đang diễn ra → hiện tại tiếp diễn; chủ ngữ số nhiều dùng are + V-ing."
+        },
+        {
+          "stable_key": "Q05",
+          "type": "MATCHING",
+          "knowledge_point": "vocab_school_things",
+          "prompt": "Nối động từ với cụm thích hợp.",
+          "options": [
+            { "label": "do", "match_key": "homework", "is_correct": true },
+            { "label": "study", "match_key": "science", "is_correct": true },
+            { "label": "play", "match_key": "football", "is_correct": true },
+            { "label": "have", "match_key": "lessons", "is_correct": true }
+          ],
+          "explanation_vi": "Các kết hợp cố định: do homework, study science, play football, have lessons."
+        },
+        {
+          "stable_key": "Q06",
+          "type": "ORDERING",
+          "knowledge_point": "present_simple_neg_question",
+          "prompt": "Sắp xếp thành câu đúng: doesn't / Minh / on Sundays / school / go / to",
+          "accepted_answers": ["Minh doesn't go to school on Sundays."],
+          "explanation_vi": "Phủ định ngôi thứ ba số ít: doesn't + động từ nguyên mẫu (go, không phải goes)."
+        }
+      ]
+    }
+  ]
+}

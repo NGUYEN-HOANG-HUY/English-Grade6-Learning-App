@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "linguaflow/b-ai-assistant/audit-event.schema.json",
+  "title": "AI Dev Assistant audit event",
+  "type": "object",
+  "required": ["ts", "session", "actor", "event", "decision", "prev_hash", "hash"],
+  "additionalProperties": false,
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "session": { "type": "string", "minLength": 1 },
+    "actor": { "type": "string", "description": "Tên người chạy CLI (git user.name)" },
+    "event": { "enum": ["task_start", "tool_call", "approval", "task_end", "error"] },
+    "tool": { "type": "string" },
+    "args": { "type": "object", "description": "Tham số đã lọc secret" },
+    "decision": { "enum": ["allow", "deny", "ask", "approved", "rejected", "n/a"] },
+    "reason": { "type": "string" },
+    "files_changed": { "type": "array", "items": { "type": "string" } },
+    "model": { "type": "string" },
+    "prev_hash": { "type": "string", "pattern": "^[0-9a-f]{0,64}$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

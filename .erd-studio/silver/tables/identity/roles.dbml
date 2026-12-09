@@ -1,0 +1,12 @@
+Table identity.roles [
+  role: 'reference',
+  grain: 'One row per system role',
+  purpose: 'Defines the role code assigned to an account',
+  decisions: 'Role codes are controlled values and are not free text',
+  open_questions: 'Confirm whether permissions need a separate policy table in v0.3'
+] {
+  Note: 'System roles used by LinguaFlow accounts'
+
+  id    INTEGER [pk, not null, increment]
+  code  VARCHAR(16) [natural_key: 'true', not null, unique, note: 'STUDENT, TEACHER, PARENT or ADMIN']
+}
