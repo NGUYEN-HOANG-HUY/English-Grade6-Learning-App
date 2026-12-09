@@ -1,0 +1,86 @@
+# Knowledge points — mã dùng cho questions.knowledge_point_id, heatmap GV và Proactive Rule
+# Trạng thái: DRAFT, cần GV tiếng Anh duyệt explanation_vi (WBS C, AM).
+# Unit 1–2: đầy đủ (MVP). Unit 3–12: danh sách dự kiến, chưa có giải thích.
+
+- code: present_simple_affirmative
+  unit: G6.U01
+  skill: GRAMMAR
+  name_vi: "Thì hiện tại đơn – câu khẳng định"
+  explanation_vi: >
+    Dùng để nói thói quen, việc lặp lại, sự thật. I/You/We/They + động từ nguyên mẫu.
+    Ví dụ: We study English on Mondays.
+- code: present_simple_3rd_person
+  unit: G6.U01
+  skill: GRAMMAR
+  name_vi: "Hiện tại đơn – ngôi thứ ba số ít (-s/-es)"
+  explanation_vi: >
+    Chủ ngữ he/she/it hoặc một người/vật: động từ thêm -s; tận cùng o, s, x, ch, sh thêm -es
+    (go → goes, watch → watches); phụ âm + y → ies (study → studies).
+- code: present_simple_neg_question
+  unit: G6.U01
+  skill: GRAMMAR
+  name_vi: "Hiện tại đơn – phủ định và câu hỏi với do/does"
+  explanation_vi: >
+    Phủ định: don't/doesn't + động từ nguyên mẫu. Câu hỏi: Do/Does + chủ ngữ + động từ nguyên mẫu?
+    Sau does, động từ KHÔNG thêm -s: Does she like maths?
+- code: present_continuous
+  unit: G6.U01
+  skill: GRAMMAR
+  name_vi: "Thì hiện tại tiếp diễn"
+  explanation_vi: >
+    Diễn tả việc đang xảy ra lúc nói: am/is/are + V-ing. Dấu hiệu: now, at the moment, Look!, Listen!
+- code: vocab_school_things
+  unit: G6.U01
+  skill: VOCABULARY
+  name_vi: "Từ vựng: đồ dùng và môn học ở trường"
+  explanation_vi: "Nhóm từ chỉ đồ dùng học tập và môn học; chú ý kết hợp động từ: do homework, study science, have lessons."
+- code: pron_a_vs_ah
+  unit: G6.U01
+  skill: PRONUNCIATION
+  name_vi: "Phát âm /ɑː/ và /ʌ/"
+  explanation_vi: "/ɑː/ dài, miệng mở rộng (art, class); /ʌ/ ngắn (study, lunch)."
+
+- code: possessive_case
+  unit: G6.U02
+  skill: GRAMMAR
+  name_vi: "Sở hữu cách ('s)"
+  explanation_vi: >
+    Danh từ + 's để chỉ sở hữu: Nam's room. Danh từ số nhiều tận cùng -s chỉ thêm dấu ': my parents' room.
+- code: prepositions_of_place
+  unit: G6.U02
+  skill: GRAMMAR
+  name_vi: "Giới từ chỉ vị trí"
+  explanation_vi: "in, on, under, next to, behind, in front of, between … and …: The cat is under the table."
+- code: there_is_there_are
+  unit: G6.U02
+  skill: GRAMMAR
+  name_vi: "There is / There are"
+  explanation_vi: "There is + danh từ số ít/không đếm được; There are + danh từ số nhiều: There are two bedrooms."
+- code: vocab_house_rooms_furniture
+  unit: G6.U02
+  skill: VOCABULARY
+  name_vi: "Từ vựng: phòng và đồ đạc trong nhà"
+  explanation_vi: "Tên các phòng (living room, kitchen…) và đồ đạc (sofa, wardrobe, dishwasher…)."
+- code: pron_final_s
+  unit: G6.U02
+  skill: PRONUNCIATION
+  name_vi: "Phát âm đuôi -s: /s/, /z/, /ɪz/"
+  explanation_vi: "/s/ sau âm vô thanh (lamps), /z/ sau âm hữu thanh (rooms), /ɪz/ sau s, x, ch, sh, ge (houses)."
+
+# ---- Dự kiến Unit 3–12 (cần đối chiếu SGK) ----
+- { code: present_continuous_future, unit: G6.U03, skill: GRAMMAR, name_vi: "Hiện tại tiếp diễn chỉ kế hoạch tương lai" }
+- { code: comparative_adjectives,   unit: G6.U04, skill: GRAMMAR, name_vi: "So sánh hơn của tính từ" }
+- { code: countable_uncountable,    unit: G6.U05, skill: GRAMMAR, name_vi: "Danh từ đếm được và không đếm được" }
+- { code: must_mustnt,              unit: G6.U05, skill: GRAMMAR, name_vi: "must / mustn't" }
+- { code: should_shouldnt,          unit: G6.U06, skill: GRAMMAR, name_vi: "should / shouldn't" }
+- { code: some_any,                 unit: G6.U06, skill: GRAMMAR, name_vi: "some / any" }
+- { code: wh_questions,             unit: G6.U07, skill: GRAMMAR, name_vi: "Câu hỏi Wh-" }
+- { code: conjunctions_and_but_so,  unit: G6.U07, skill: GRAMMAR, name_vi: "Liên từ and, but, so…" }
+- { code: past_simple,              unit: G6.U08, skill: GRAMMAR, name_vi: "Thì quá khứ đơn" }
+- { code: imperatives,              unit: G6.U08, skill: GRAMMAR, name_vi: "Câu mệnh lệnh" }
+- { code: possessive_adj_pronouns,  unit: G6.U09, skill: GRAMMAR, name_vi: "Tính từ sở hữu và đại từ sở hữu" }
+- { code: future_simple_will,       unit: G6.U10, skill: GRAMMAR, name_vi: "Tương lai đơn với will" }
+- { code: might_possibility,        unit: G6.U10, skill: GRAMMAR, name_vi: "might – khả năng trong tương lai" }
+- { code: articles,                 unit: G6.U11, skill: GRAMMAR, name_vi: "Mạo từ a/an/the" }
+- { code: first_conditional,        unit: G6.U11, skill: GRAMMAR, name_vi: "Câu điều kiện loại 1" }
+- { code: superlative_adjectives,   unit: G6.U12, skill: GRAMMAR, name_vi: "So sánh nhất của tính từ" }

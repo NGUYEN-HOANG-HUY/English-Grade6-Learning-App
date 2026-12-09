@@ -1,0 +1,12 @@
+use { table catalog.academic_years }         from '../tables/catalog/academic_years.dbml'
+use { table catalog.semesters }              from '../tables/catalog/semesters.dbml'
+use { table catalog.textbooks }              from '../tables/catalog/textbooks.dbml'
+use { table catalog.textbook_volumes }       from '../tables/catalog/textbook_volumes.dbml'
+use { table catalog.semester_book_volumes }  from '../tables/catalog/semester_book_volumes.dbml'
+use * from '../relationships/catalog.dbml'
+
+Project curriculum_term {
+  Note: 'LinguaFlow academic-year, semester and textbook-volume mapping'
+  erd_schema_version: '7'
+  erd_show_fk_edges: 'true'
+}

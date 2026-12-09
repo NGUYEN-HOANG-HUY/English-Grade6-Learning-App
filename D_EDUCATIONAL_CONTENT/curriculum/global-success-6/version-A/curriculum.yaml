@@ -1,0 +1,39 @@
+# Global Success 6 — cây chương trình, phiên bản học liệu A (DRAFT)
+# Trạng thái: cần đối chiếu SGK (WBS C). stable_key KHÔNG đổi giữa các phiên bản.
+textbook:
+  code: GS6
+  title: "Tiếng Anh 6 – Global Success"
+  grade: 6
+version:
+  label: A
+  status: DRAFT
+  note: "Bản đầu tiên do nhóm lập từ cấu trúc chương trình"
+
+lesson_sections: &sections
+  - { key: L1, section: GETTING_STARTED }
+  - { key: L2, section: CLOSER_LOOK_1 }
+  - { key: L3, section: CLOSER_LOOK_2 }
+  - { key: L4, section: COMMUNICATION }
+  - { key: L5, section: SKILLS_1 }
+  - { key: L6, section: SKILLS_2 }
+  - { key: L7, section: LOOKING_BACK_PROJECT }
+
+units:
+  - { stable_key: G6.U01, order: 1,  title: "My New School",               lessons: *sections, mvp: true }
+  - { stable_key: G6.U02, order: 2,  title: "My House",                    lessons: *sections, mvp: true }
+  - { stable_key: G6.U03, order: 3,  title: "My Friends",                  lessons: *sections }
+  - { stable_key: G6.R01, order: 4,  title: "Review 1",                    lessons: [ { key: L1, section: REVIEW } ] }
+  - { stable_key: G6.U04, order: 5,  title: "My Neighbourhood",            lessons: *sections }
+  - { stable_key: G6.U05, order: 6,  title: "Natural Wonders of Viet Nam", lessons: *sections }
+  - { stable_key: G6.U06, order: 7,  title: "Our Tet Holiday",             lessons: *sections }
+  - { stable_key: G6.R02, order: 8,  title: "Review 2",                    lessons: [ { key: L1, section: REVIEW } ] }
+  - { stable_key: G6.U07, order: 9,  title: "Television",                  lessons: *sections }
+  - { stable_key: G6.U08, order: 10, title: "Sports and Games",            lessons: *sections }
+  - { stable_key: G6.U09, order: 11, title: "Cities of the World",         lessons: *sections }
+  - { stable_key: G6.R03, order: 12, title: "Review 3",                    lessons: [ { key: L1, section: REVIEW } ] }
+  - { stable_key: G6.U10, order: 13, title: "Our Houses in the Future",    lessons: *sections }
+  - { stable_key: G6.U11, order: 14, title: "Our Greener World",           lessons: *sections }
+  - { stable_key: G6.U12, order: 15, title: "Robots",                      lessons: *sections }
+  - { stable_key: G6.R04, order: 16, title: "Review 4",                    lessons: [ { key: L1, section: REVIEW } ] }
+
+# Phạm vi MVP v1.0: Unit 1–2 có đầy đủ nội dung (WBS AM). Unit còn lại: v1.2 (VER-001).
