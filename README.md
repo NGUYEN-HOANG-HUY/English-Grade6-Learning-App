@@ -177,7 +177,7 @@ Nhập lại stable_key tạo phiên bản mới. Bản đã phát hành không 
 Học sinh thấy phiên bản đã phát hành mới nhất trong chương tương ứng.
 Nội dung nhập là tài liệu bổ sung, chưa thay thế ngân hàng câu hỏi chính.
 
-Xem **[hướng dẫn nhóm chi tiết, mẫu JSON, giới hạn trường và xử lý lỗi](Nhom2_QLDACNTT/README.md)**.
+Xem **[hướng dẫn nhóm chi tiết, mẫu JSON, giới hạn trường và xử lý lỗi](C_APPLICATION_SOURCE/app/README.md)**.
 
 ## 4. Dịch vụ AI và skeleton cũ
 
@@ -233,7 +233,7 @@ $env:NODE_PATH = "$env:APPDATA\npm\node_modules\@playwright\cli\node_modules"
 npm.cmd --prefix C_APPLICATION_SOURCE/app run test:e2e
 ~~~
 
-Máy chưa có Playwright xem cách chuẩn bị trong [README nhóm](Nhom2_QLDACNTT/README.md).
+Máy chưa có Playwright xem cách chuẩn bị trong [hướng dẫn app](C_APPLICATION_SOURCE/app/README.md).
 Bài test tạo máy chủ và tài khoản tạm, không dùng hồ sơ Chrome hay mật khẩu thật.
 Chưa có script lint/typecheck trong gói app JavaScript; đừng báo các kiểm tra này đạt
 hoặc gọi script không tồn tại.
@@ -299,7 +299,7 @@ Các tài liệu nên đọc theo nhu cầu gồm
 và [Change Log](A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/project/CHANGE_LOG.md).
 
 Tài liệu nghiệp vụ thành viên nằm trong
-[Nhom2_QLDACNTT/TaiLieuThanhVienTrongNhom](Nhom2_QLDACNTT/TaiLieuThanhVienTrongNhom).
+`Nhom2_QLDACNTT/TaiLieuThanhVienTrongNhom` (chỉ có trên máy).
 Giữ nguồn gốc, ghi nhận khác biệt với baseline. Không tự sửa tài liệu thành viên cho khớp mã.
 
 ## 7. Bàn giao cho phiên AI khác
@@ -307,9 +307,9 @@ Giữ nguồn gốc, ghi nhận khác biệt với baseline. Không tự sửa t
 ### Thứ tự đọc tối thiểu
 
 1. Yêu cầu mới nhất của người dùng và README này.
-2. [AGENTS gốc](AGENTS.md), [AGENTS nhóm](Nhom2_QLDACNTT/AGENTS.md) nếu làm trong kho nhóm.
+2. [AGENTS gốc](AGENTS.md), `Nhom2_QLDACNTT/AGENTS.md` nếu làm trong kho nhóm trên máy.
 3. [Hồ sơ quản lý](A_PROJECT_MANAGEMENT_DOCUMENTATION/README.md), VER-001 và WBS liên quan.
-4. [README nhóm](Nhom2_QLDACNTT/README.md), [STATUS](C_APPLICATION_SOURCE/app/STATUS.md)
+4. [hướng dẫn app](C_APPLICATION_SOURCE/app/README.md), [STATUS](C_APPLICATION_SOURCE/app/STATUS.md)
    và [ADR local](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md).
 5. Truy vấn Graphify, sau đó đọc module và test thực tế liên quan.
    Skill dự án cục bộ ở [.agents/skills/linguaflow-project/SKILL.md](.agents/skills/linguaflow-project/SKILL.md).
@@ -443,7 +443,7 @@ Tài liệu thành viên, bản sao cá nhân và thay đổi Git có sẵn ph�
 | Thiếu script typecheck/lint | Đọc package.json, không áp lệnh từ thiết kế vào gói local |
 | Không thấy bài vừa nhập | Phải phát hành bản nháp, chọn đúng chương, tải lại dữ liệu |
 
-Hướng dẫn chi tiết hơn nằm trong [README nhóm](Nhom2_QLDACNTT/README.md).
+Hướng dẫn chi tiết hơn nằm trong [hướng dẫn app](C_APPLICATION_SOURCE/app/README.md).
 
 ## 10. Việc còn lại và điều kiện nghiệm thu
 
