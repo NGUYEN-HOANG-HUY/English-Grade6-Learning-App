@@ -19,7 +19,7 @@ AI Tutor hỗ trợ học tập; AI Development Assistant hỗ trợ nhóm phát
 
 Số phiên bản của bản nhóm và skeleton thuộc hai gói khác nhau, không dùng để suy ra
 gói nào đầy đủ hơn. Theo lựa chọn của người dùng ngày 07/12/2026, chỉ phát triển
-một ứng dụng chung tại Nhom2_QLDACNTT/app. Cả kho cha và kho nhóm dùng `npm start`
+một ứng dụng chung tại C_APPLICATION_SOURCE/app. Cả kho cha và kho nhóm dùng `npm start`
 để mở cùng URL 4100 và cùng database. Skeleton chỉ được giữ để tham khảo qua lệnh legacy.
 README ghi nhận trạng thái tại thời điểm cập nhật,
 không khẳng định máy chủ đang chạy ở phiên làm việc tiếp theo.
@@ -41,7 +41,7 @@ không khẳng định máy chủ đang chạy ở phiên làm việc tiếp the
 
 | Vị trí tính từ thư mục gốc | Vai trò | Công nghệ thực tế / trạng thái |
 |---|---|---|
-| Nhom2_QLDACNTT/app | Bản nhóm để trình diễn các luồng hiện tại | Node HTTP, JavaScript, SQLite, cookie phiên, HTML/CSS/JS |
+| C_APPLICATION_SOURCE/app | Bản nhóm để trình diễn các luồng hiện tại | Node HTTP, JavaScript, SQLite, cookie phiên, HTML/CSS/JS |
 | C_APPLICATION_SOURCE/backend | Lệnh start/dev chuyển đến ứng dụng chung; giữ mã skeleton để tham khảo | legacy:dev mới mở bản JSON cũ |
 | C_APPLICATION_SOURCE/ai-service | Dịch vụ gợi ý dùng chung | Python/FastAPI, mock provider |
 | C_APPLICATION_SOURCE/database | Thiết kế và bản nháp database đích | PostgreSQL/Prisma chưa tích hợp vào bản nhóm |
@@ -51,7 +51,7 @@ không khẳng định máy chủ đang chạy ở phiên làm việc tiếp the
 Kiến trúc đích là React, TypeScript, Tailwind, Express, PostgreSQL/Prisma,
 FastAPI và hướng tích hợp Ollama. Không xem danh sách này là các công nghệ
 đã triển khai đầy đủ. Độ lệch của bản local được ghi tại
-[ADR LOCAL 001](Nhom2_QLDACNTT/app/ADR-LOCAL-001.md).
+[ADR LOCAL 001](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md).
 
 **Có hai kho Git lồng nhau.** Trước khi sửa, tạo nhánh hoặc chuẩn bị commit, kiểm tra cả hai.
 
@@ -59,11 +59,10 @@ FastAPI và hướng tích hợp Ollama. Không xem danh sách này là các cô
 Set-Location 'D:\English-Grade6-Learning-App'
 git rev-parse --show-toplevel
 git status --short
-git -C Nhom2_QLDACNTT rev-parse --show-toplevel
-git -C Nhom2_QLDACNTT status --short
 ~~~
 
-Không giả định commit ở kho cha sẽ ghi nhận mã trong kho nhóm.
+Mã ứng dụng nằm trong repo này tại `C_APPLICATION_SOURCE/app`. Thư mục `Nhom2_QLDACNTT`
+(kho Git nhóm) chỉ có trên máy, bị `.gitignore` bỏ qua và không thuộc repo này.
 Giữ nguyên thay đổi chưa commit và trạng thái xóa đã có từ trước.
 
 ## 2. Chạy bản nhóm để dùng thử
@@ -82,11 +81,11 @@ node --version
 npm.cmd start
 ~~~
 
-Lệnh tương đương là `node Nhom2_QLDACNTT/app/server.mjs`.
-Tại thư mục con cũng dùng cùng lệnh, chọn một vị trí khởi động.
+Lệnh tương đương là `node C_APPLICATION_SOURCE/app/server.mjs`.
+Tại thư mục ứng dụng cũng dùng cùng lệnh, chọn một vị trí khởi động.
 
 ~~~powershell
-Set-Location 'D:\English-Grade6-Learning-App\Nhom2_QLDACNTT'
+Set-Location 'D:\English-Grade6-Learning-App\C_APPLICATION_SOURCE\app'
 npm.cmd start
 ~~~
 
@@ -99,7 +98,7 @@ Không mở index.html trực tiếp để dùng các chức năng cần API.
 ### Tài khoản
 
 Lần đầu máy chủ tạo tài khoản mẫu và mật khẩu ngẫu nhiên trong
-[Nhom2_QLDACNTT/app/data/demo-accounts.txt](Nhom2_QLDACNTT/app/data/demo-accounts.txt).
+[C_APPLICATION_SOURCE/app/data/demo-accounts.txt](C_APPLICATION_SOURCE/app/data/demo-accounts.txt).
 Người sử dụng mở tệp trên máy, chọn đúng tài khoản rồi nhập mật khẩu.
 Phiên AI không cần đọc hoặc đưa nội dung tệp mật khẩu vào chat/log để kiểm tra ứng dụng.
 
@@ -231,7 +230,7 @@ dùng đường dẫn hiện có như sau.
 
 ~~~powershell
 $env:NODE_PATH = "$env:APPDATA\npm\node_modules\@playwright\cli\node_modules"
-npm.cmd --prefix Nhom2_QLDACNTT/app run test:e2e
+npm.cmd --prefix C_APPLICATION_SOURCE/app run test:e2e
 ~~~
 
 Máy chưa có Playwright xem cách chuẩn bị trong [README nhóm](Nhom2_QLDACNTT/README.md).
@@ -255,7 +254,7 @@ không thay thế tests của bản nhóm.
 | Graphify mã bản nhóm | 117 nút, 269 liên kết | Graph có thể cũ sau các lần sửa tiếp |
 
 Không coi kết quả cũ là kết quả chạy trong phiên hiện tại.
-Chi tiết tại [STATUS](Nhom2_QLDACNTT/app/STATUS.md).
+Chi tiết tại [STATUS](C_APPLICATION_SOURCE/app/STATUS.md).
 
 ## 6. Bản đồ tài liệu và mã nguồn
 
@@ -272,13 +271,13 @@ English-Grade6-Learning-App/
 │       ├── research/      Phân tích đối thủ
 │       └── design/        Prototype
 ├── B_AI_ASSISTANT/         Trợ lý phát triển, policy, prompts
-├── C_APPLICATION_SOURCE/  Skeleton backend, frontend, ai-service, database
+├── C_APPLICATION_SOURCE/  Ứng dụng chạy được (app/), skeleton backend, frontend, ai-service, database
 ├── D_EDUCATIONAL_CONTENT/ Cấu trúc học liệu và nguồn
 ├── E_TESTING_QUALITY_ASSURANCE/  Test plan, test cases, UAT
 ├── F_DEPLOYMENT_AND_OPERATIONS/ Hướng dẫn và runbook
 ├── G_Luu_Tru/              Lưu trữ
 ├── graphify-out/           Đồ thị tài liệu chung
-└── Nhom2_QLDACNTT/         Kho Git nhóm
+└── Nhom2_QLDACNTT/         Kho Git nhóm — chỉ trên máy, không thuộc repo này
     ├── README.md
     ├── AGENTS.md
     ├── TaiLieuThanhVienTrongNhom/
@@ -310,8 +309,8 @@ Giữ nguồn gốc, ghi nhận khác biệt với baseline. Không tự sửa t
 1. Yêu cầu mới nhất của người dùng và README này.
 2. [AGENTS gốc](AGENTS.md), [AGENTS nhóm](Nhom2_QLDACNTT/AGENTS.md) nếu làm trong kho nhóm.
 3. [Hồ sơ quản lý](A_PROJECT_MANAGEMENT_DOCUMENTATION/README.md), VER-001 và WBS liên quan.
-4. [README nhóm](Nhom2_QLDACNTT/README.md), [STATUS](Nhom2_QLDACNTT/app/STATUS.md)
-   và [ADR local](Nhom2_QLDACNTT/app/ADR-LOCAL-001.md).
+4. [README nhóm](Nhom2_QLDACNTT/README.md), [STATUS](C_APPLICATION_SOURCE/app/STATUS.md)
+   và [ADR local](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md).
 5. Truy vấn Graphify, sau đó đọc module và test thực tế liên quan.
    Skill dự án cục bộ ở [.agents/skills/linguaflow-project/SKILL.md](.agents/skills/linguaflow-project/SKILL.md).
 
@@ -334,7 +333,7 @@ thư mục tài liệu hoặc dataset vào một lần. Tránh suy luận rằng
 
 ### Những điều phiên tiếp theo cần biết
 
-- Chỉ phát triển mã ứng dụng tại Nhom2_QLDACNTT/app. Kho cha, kho nhóm và lệnh
+- Chỉ phát triển mã ứng dụng tại C_APPLICATION_SOURCE/app. Kho cha, kho nhóm và lệnh
   start/dev ở C_APPLICATION_SOURCE/backend đều trỏ đến mã này, cổng 4100, cùng SQLite.
   Không tạo bản sao hoặc tách thêm kho dữ liệu. Skeleton 4000 chỉ mở qua lệnh legacy.
 - Hai kho đang có thay đổi chưa commit và các đường dẫn bị xóa từ trước.
@@ -356,7 +355,7 @@ Tiếp tục dự án LinguaFlow tại D:\English-Grade6-Learning-App.
 Đọc README.md, AGENTS.md và hướng dẫn trong Nhom2_QLDACNTT trước khi thao tác.
 Kiểm tra cả hai kho Git, giữ nguyên dữ liệu và thay đổi chưa commit.
 
-Một ứng dụng chung ở Nhom2_QLDACNTT/app, cổng 4100, Node/SQLite.
+Một ứng dụng chung ở C_APPLICATION_SOURCE/app, cổng 4100, Node/SQLite.
 Chạy npm start từ kho cha hoặc kho con đều mở ứng dụng này.
 Skeleton 4000 là bản tham khảo qua lệnh legacy. AI mẫu vẫn ở cổng 8000.
 Đọc STATUS.md và ADR-LOCAL-001.md trong app để biết bằng chứng và giới hạn.
@@ -382,17 +381,17 @@ Từ thư mục gốc, dùng môi trường thư viện đã có trên máy này
 Set-Location 'D:\English-Grade6-Learning-App'
 $env:PYTHONPATH = (Resolve-Path 'graphify-out\.deps').Path
 $env:PYTHONUTF8 = '1'
-graphify query school_school --graph Nhom2_QLDACNTT/app/graphify-out/graph.json --budget 600
+graphify query school_school --graph C_APPLICATION_SOURCE/app/graphify-out/graph.json --budget 600
 ~~~
 
 Đồ thị chung ở [graphify-out/graph.json](graphify-out/graph.json).
 Đồ thị riêng của app ở
-[Nhom2_QLDACNTT/app/graphify-out/graph.html](Nhom2_QLDACNTT/app/graphify-out/graph.html).
+[C_APPLICATION_SOURCE/app/graphify-out/graph.html](C_APPLICATION_SOURCE/app/graphify-out/graph.html).
 
 Sau nhóm thay đổi mã trong app, cập nhật giới hạn tại thư mục đó.
 
 ~~~powershell
-Set-Location 'D:\English-Grade6-Learning-App\Nhom2_QLDACNTT\app'
+Set-Location 'D:\English-Grade6-Learning-App\C_APPLICATION_SOURCE\app'
 graphify update .
 ~~~
 
@@ -419,7 +418,7 @@ lớp xác thực; phải đối chiếu mã thực tế trước khi áp dụng
 
 ### Bảo toàn dữ liệu
 
-DB bản nhóm ở `Nhom2_QLDACNTT/app/data/school.sqlite`.
+DB bản nhóm ở `C_APPLICATION_SOURCE/app/data/school.sqlite`.
 Muốn sao lưu, dừng máy chủ và sao chép toàn bộ app/data vào nơi riêng có ngày rõ ràng.
 Bản sao có tệp mật khẩu, cần bảo vệ như dữ liệu gốc.
 Trước khi phục hồi, giữ bản sao dữ liệu đang có.

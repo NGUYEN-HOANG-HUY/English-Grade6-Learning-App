@@ -3,7 +3,7 @@
 ## Entry point dùng chung
 
 Theo lựa chọn ngày 07/12/2026, `npm start` và `npm run dev` tại đây mở
-`../../Nhom2_QLDACNTT/app/server.mjs`, cổng 4100, cùng SQLite của kho nhóm.
+`../app/server.mjs`, cổng 4100, cùng SQLite của kho nhóm.
 Chức năng mới chỉ triển khai tại app. Cần checkout kho nhóm ở đúng vị trí.
 Không sao chép mã hoặc database vào thư mục backend.
 

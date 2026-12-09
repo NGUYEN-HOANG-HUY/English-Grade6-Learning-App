@@ -16,3 +16,8 @@
 .claude/skills/erd-studio-setup/
 .codex/hooks.json
 .codex/hooks/erd-studio-enforce-skill.sh
+
+# Local app data and the separate group repo (not part of this project repo)
+/C_APPLICATION_SOURCE/app/data/
+/C_APPLICATION_SOURCE/app/graphify-out/
+/Nhom2_QLDACNTT/

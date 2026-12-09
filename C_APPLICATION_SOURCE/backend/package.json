@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Dependency-free walking skeleton for the LinguaFlow API",
   "scripts": {
-    "dev": "node ../../Nhom2_QLDACNTT/app/server.mjs",
-    "start": "node ../../Nhom2_QLDACNTT/app/server.mjs",
+    "dev": "node ../app/server.mjs",
+    "start": "node ../app/server.mjs",
     "legacy:dev": "node src/server.mjs",
     "smoke": "node scripts/smoke-check.mjs"
   }

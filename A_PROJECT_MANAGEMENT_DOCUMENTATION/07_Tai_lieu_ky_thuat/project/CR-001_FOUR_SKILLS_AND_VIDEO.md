@@ -96,7 +96,7 @@ Thay đổi dữ liệu: thêm cột `learning_resources.skill` (NULL được, 
 
 ## 5. Ghi chú triển khai (2026-12-09)
 
-Triển khai trong ứng dụng chung `Nhom2_QLDACNTT/app` (SQLite, Node thuần) — nơi duy nhất nhận chức năng mới theo README backend. Thiết kế PostgreSQL/Prisma ở §2 vẫn là đích; khi chuyển sang Prisma thì ánh xạ như cột "Đích" dưới đây.
+Triển khai trong ứng dụng chung `C_APPLICATION_SOURCE/app` (chép từ kho nhóm `Nhom2_QLDACNTT/app` ngày 2026-12-09) (SQLite, Node thuần) — nơi duy nhất nhận chức năng mới theo README backend. Thiết kế PostgreSQL/Prisma ở §2 vẫn là đích; khi chuyển sang Prisma thì ánh xạ như cột "Đích" dưới đây.
 
 | Hạng mục | Đích (§2) | Bản MVP đã làm | Lý do khác |
 |---|---|---|---|
@@ -119,9 +119,9 @@ Triển khai trong ứng dụng chung `Nhom2_QLDACNTT/app` (SQLite, Node thuần
 | TC-CR1-05 | Không áp dụng cho bản MVP: app chưa có clone phiên bản; video gắn theo `unitId` |
 | TC-CR1-06 | Đạt thủ công trên trình duyệt: từ chối micro → thông báo, video vẫn xem được |
 | Trình duyệt 390 px | Đạt: 4 tab chuyển đúng, chỉ 1 panel hiện, không tràn ngang; GV thêm/ẩn/hiện video |
+| Chrome E2E (`browser.e2e.mjs`) | Đạt: GV thêm video qua form, HS mở tab Nói thấy đúng iframe `youtube-nocookie`, tab Nghe ẩn, không tràn ngang 390 px. Chạy bằng Playwright đi kèm `@playwright/cli` cài global: `NODE_PATH=<npm root -g>/@playwright/cli/node_modules npm run test:e2e` |
 
 **Chưa kiểm chứng / còn lại**
-- `npm run test:e2e` không chạy được: máy chưa cài `playwright`.
 - Chưa nghe thử bản ghi âm thật (trình duyệt kiểm thử chặn micro).
 - Trình phát YouTube tải được khung nhúng; Vimeo chưa xác nhận phát được trong trình duyệt kiểm thử.
 - Chưa có video thật của GV; nội dung đọc/nghe đầy đủ 12 Unit vẫn thuộc v1.2.
