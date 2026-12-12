@@ -8,7 +8,7 @@ import { contentStore } from './content.mjs';
 import { searchGlossary } from './glossary.mjs';
 import { videoStore } from './videos.mjs';
 
-const assets = new Map([['/', 'text/html'], ['/app.js','text/javascript'], ['/style.css','text/css']]);
+const assets = new Map([['/', 'text/html'], ['/app.js','text/javascript'], ['/style.css','text/css'], ['/charts.js','text/javascript']]);
 
 async function body(req) {
   check(req.headers['content-type']?.split(';')[0] === 'application/json',415,'Cần dữ liệu JSON.');

@@ -72,6 +72,7 @@ function student() {
     <h1>Chào ${esc(state.user.name)}!</h1><p>${done.length}/${list.length} chương đã hoàn thành trong học kỳ ${term}</p>
     <progress value="${done.length}" max="${list.length}" aria-label="Tiến độ học kỳ"></progress>
     <div>${next ? btn('Học tiếp · '+esc(next.title)+' →','unit:'+next.id,'primary') : 'Em đã hoàn thành học kỳ này!'}</div></div>${art}</section>
+    ${studentProgress()}
     <div class="row"><h2>Chọn chương</h2><div class="actions">${[1,2].map(t=>`<button data-do="term:${t}" aria-pressed="${term===t}">Học kỳ ${t} · Tập ${t}</button>`).join('')}</div></div>
     <div class="grid">${list.map(u=>{
       const done = state.completed.includes(u.id), active = next?.id===u.id;
@@ -81,17 +82,57 @@ function student() {
         <span class="muted"><span class="lamp"></span>${done?'Đã xong · Ôn lại':active?'Đang mở →':'Chưa mở'}</span></button>`;
     }).join('')}</div><p class="muted">Trả lời đúng tất cả câu hỏi để mở chương tiếp theo trong cùng học kỳ.</p>
     ${glossaryForm()}
-    <section class="card stack"><h2>Lịch sử làm bài</h2>${historyList(state.history)}${practiceLog(state.practiceHistory)}</section>`;
+    <details class="card"><summary><h2>Lịch sử làm bài</h2></summary><div class="stack">${historyList(state.history)}${practiceLog(state.practiceHistory)}</div></details>`;
+}
+function studentProgress() {
+  const practice = state.practiceHistory || [], history = state.history || [];
+  const right = practice.filter(p=>p.correct).length;
+  const recent = history.slice(0,10).reverse().map(h=>{const u=state.units.find(x=>x.id===h.unitId)||{id:h.unitId,title:''};
+    return {label:Charts.short(u),good:Number(h.correct),total:Number(h.total),title:'Chương '+u.id+' · '+(h.correct===h.total?'đúng hết':'còn câu sai')};});
+  return `<section class="card stack"><h2>Tiến độ của em</h2>
+    ${Charts.stats([
+      {label:'Chương hoàn thành',value:state.completed.length,of:16,sub:Charts.pct(state.completed.length,16)+'% chương trình'},
+      {label:'Lượt kiểm tra',value:history.length,sub:history.filter(h=>h.passed).length+' lượt đúng hết'},
+      {label:'Luyện thêm đúng',value:Charts.pct(right,practice.length)+'%',sub:right+'/'+practice.length+' câu'},
+      {label:'Sổ học tập',value:(state.journal||[]).length,sub:'chương đã ghi'}])}
+    <div class="columns"><div class="stack"><h3>Bản đồ 16 chương</h3>${Charts.chapterMap(Charts.chapterStates(state.units,state.completed,history))}</div>
+    <div class="stack"><h3>Điểm 10 lượt kiểm tra gần nhất</h3>${recent.length?Charts.columns(recent,{caption:'Điểm các lượt kiểm tra',goodText:'Câu đúng',badText:'Câu sai'}):'<p class="muted">Chưa có lượt kiểm tra nào.</p>'}
+    <h3>Luyện thêm 7 ngày qua</h3>${Charts.columns(Charts.byDay(practice),{caption:'Luyện thêm 7 ngày',goodText:'Câu đúng',badText:'Câu sai'})}</div></div></section>`;
 }
 function people() {
   const teacher = state.user.role==='teacher';
   return `<h1>${teacher?'Lớp học của tôi':'Tiến độ của con'}</h1>
     ${teacher ? `<form id="assign" class="card stack"><h2>Giao bài cho lớp</h2><label>Chọn chương<select name="unitId">${state.units.map(u=>`<option value="${u.id}">${u.id} · ${esc(u.title)}</option>`).join('')}</select></label><div><button class="primary">Giao bài</button></div>
     <p>Đã giao · ${state.assignments.map(a=>title(a.unitId)).join(', ')||'Chưa có bài'}</p></form>${videoAdmin()}` : ''}
-    ${state.students?.map(s=>`<section class="card stack"><h2>${esc(s.name)}</h2><p>Đã hoàn thành ${s.completed.length}/16 chương</p>
-    <progress value="${s.completed.length}" max="16" aria-label="Tiến độ cả năm"></progress>
-    <p>${s.completed.map(title).join(' · ')||'Chưa hoàn thành chương nào.'}</p>
-    ${teacher?historyList(s.history)+teacherNotebook(s.journal)+practiceLog(s.practiceHistory):''}</section>`).join('')||'<p>Chưa có học sinh được liên kết. Vui lòng liên hệ nhà trường.</p>'}${teacher?glossaryForm():''}${btn('Cập nhật tiến độ','home')}`;
+    ${teacher && state.students?.length ? classProgress() : ''}
+    ${state.students?.map(s=>teacher ? `<details class="card"><summary><h2>${esc(s.name)} · ${s.completed.length}/16 chương</h2></summary>
+    <div class="stack">${historyList(s.history)}${teacherNotebook(s.journal)}${practiceLog(s.practiceHistory)}</div></details>` : childProgress(s)).join('')
+      ||'<p>Chưa có học sinh được liên kết. Vui lòng liên hệ nhà trường.</p>'}${teacher?glossaryForm():''}${btn('Cập nhật tiến độ','home')}`;
+}
+function childProgress(s) {
+  const term = t => state.units.filter(u=>u.term===t);
+  const done = s.completed.length;
+  return `<section class="card stack"><h2>${esc(s.name)}</h2>
+    <div class="row ring-row">${Charts.ring(done,16,'Hoàn thành cả năm')}<div class="stack tight"><b>Con đã hoàn thành ${done}/16 chương</b>
+    <p class="muted">Một chương tính là hoàn thành khi con làm bài kiểm tra cuối chương đúng hết.</p></div></div>
+    <h3>Theo từng tập sách</h3>${Charts.bars([1,2].map(t=>({label:'Tập '+t,value:term(t).filter(u=>s.completed.includes(u.id)).length,max:term(t).length})))}
+    <h3>Danh sách chương</h3>${Charts.chapterMap(Charts.chapterStates(state.units,s.completed,[]))}
+    <p class="muted">Phụ huynh chỉ xem số chương đã hoàn thành. Bài làm và sổ học tập của con không hiển thị ở đây.</p></section>`;
+}
+function classProgress() {
+  const list = state.students, given = state.assignments.map(a=>a.unitId);
+  const allGiven = list.filter(s=>given.length && given.every(id=>s.completed.includes(id))).length;
+  const trying = list.filter(s=>Charts.chapterStates(state.units,s.completed,s.history).some(c=>c.state==='tried')).length;
+  const avg = list.reduce((n,s)=>n+s.completed.length,0)/list.length;
+  const shown = state.units.filter(u=>given.includes(u.id)||list.some(s=>s.completed.includes(u.id)));
+  return `<section class="card stack"><h2>Tiến độ cả lớp</h2>
+    ${Charts.stats([
+      {label:'Sĩ số',value:list.length,sub:'học sinh'},
+      {label:'Trung bình chương xong',value:avg.toFixed(1).replace('.',','),of:16},
+      {label:'Xong hết bài đã giao',value:allGiven,of:list.length,sub:given.length?given.length+' chương đã giao':'Chưa giao chương nào'},
+      {label:'Đang làm dở',value:trying,sub:'có lượt chưa đúng hết'}])}
+    <h3>Bản đồ nhiệt: học sinh × chương</h3>${Charts.heatmap(list,state.units,given)}
+    <h3>Số học sinh hoàn thành từng chương</h3>${shown.length?Charts.bars(shown.map(u=>({label:Charts.short(u)+' · '+u.title,value:list.filter(s=>s.completed.includes(u.id)).length,max:list.length}))):'<p class="muted">Chưa có chương nào được giao hoặc hoàn thành.</p>'}</section>`;
 }
 function teacherNotebook(entries = []) {
   return `<h3>Sổ học tập</h3>${entries.map(entry=>`<details class="item">
@@ -117,11 +158,25 @@ function notebook() {
   </form>`;
 }
 function admin() {
-  return `<h1>Quản trị lớp học</h1><section class="card stack"><h2>Tài khoản</h2>${state.users.map(u=>`<div class="row item"><span>${esc(u.name)} · ${roles[u.role]} · ${u.active?'Đang hoạt động':'Đã khóa'}</span>
+  return `<h1>Quản trị lớp học</h1>${adminOverview()}<section class="card stack"><h2>Tài khoản</h2>${state.users.map(u=>`<div class="row item"><span>${esc(u.name)} · ${roles[u.role]} · ${u.active?'Đang hoạt động':'Đã khóa'}</span>
     ${u.role==='admin'?'':btn(u.active?'Khóa':'Kích hoạt','user:'+u.id)}</div>`).join('')}</section>
     <section class="card stack"><h2>Liên kết phụ huynh và học sinh</h2><p>${state.users.filter(u=>['parent','student'].includes(u.role)).map(u=>esc(u.name)).join(' ↔ ')} · ${state.linked?'Đã liên kết':'Chưa liên kết'}</p><div>${btn(state.linked?'Thu hồi liên kết':'Xác nhận đã kiểm tra và liên kết','link')}</div></section>
     ${contentAdmin()}${videoAdmin()}
     <section class="card stack"><h2>Nhật ký hoạt động</h2>${state.audit.map(a=>`<div class="row item">${esc(a.action)}<span class="muted">${esc(a.at)}</span></div>`).join('')}</section>`;
+}
+function adminOverview() {
+  const users = state.users, active = users.filter(u=>u.active).length;
+  return `<section class="card stack"><h2>Tổng quan</h2>
+    ${Charts.stats([
+      {label:'Tổng tài khoản',value:users.length},
+      {label:'Đang hoạt động',value:active,of:users.length},
+      {label:'Đã khóa',value:users.length-active},
+      {label:'Liên kết phụ huynh – học sinh',value:state.linked?'Đã liên kết':'Chưa liên kết'}])}
+    <div class="columns"><div class="stack"><h3>Tài khoản theo vai trò (đang hoạt động / tổng)</h3>
+    ${Charts.bars(Object.entries(roles).map(([role,label])=>{const list=users.filter(u=>u.role===role);return {label,value:list.filter(u=>u.active).length,max:list.length};}))}</div>
+    <div class="stack"><h3>Hoạt động 7 ngày qua</h3>
+    ${Charts.columns(Charts.byDay(state.audit,7,new Date(),a=>!/^(Khóa|Thu hồi) /.test(a.action)),{caption:'Số hoạt động mỗi ngày',goodText:'Hoạt động thường',badText:'Khóa / thu hồi'})}
+    <p class="muted">Tính trên 50 dòng nhật ký gần nhất.</p></div></div></section>`;
 }
 function contentAdmin() {
   return `<section class="card stack"><h2>Học liệu bổ sung</h2>

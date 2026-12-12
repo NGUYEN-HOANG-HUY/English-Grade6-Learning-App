@@ -11,7 +11,7 @@ AI Tutor hỗ trợ học tập; AI Development Assistant hỗ trợ nhóm phát
 |---|---|
 | Nhóm | Nhóm 2 — K23 HUTECH |
 | Thành viên | Đoàn Nguyễn Yến Trang (PM/BA), Nguyễn Đức Hậu (Developer), Nguyễn Hoàng Huy (UI/UX & QA) |
-| Kế hoạch | 3 sinh viên, 10 tuần, MVP, ưu tiên miễn phí và chạy cục bộ |
+| Kế hoạch | 3 sinh viên, 4 tuần, MVP, ưu tiên miễn phí và chạy cục bộ |
 | Tài liệu baseline | v0.2 Scope Baseline đề xuất; trạng thái phê duyệt xem hồ sơ gốc |
 | Bản nhóm hiện có | app/package.json ghi 0.1.0; chạy ở cổng 4100 |
 | Skeleton trước đó | 0.4.0-skeleton; chạy ở cổng 4000 |
@@ -26,16 +26,38 @@ không khẳng định máy chủ đang chạy ở phiên làm việc tiếp the
 
 ## Mục lục
 
-- [1. Chọn đúng thư mục và bản ứng dụng](#1-chọn-đúng-thư-mục-và-bản-ứng-dụng)
-- [2. Chạy bản nhóm để dùng thử](#2-chạy-bản-nhóm-để-dùng-thử)
-- [3. Hướng dẫn sử dụng chính](#3-hướng-dẫn-sử-dụng-chính)
-- [4. Dịch vụ AI và skeleton cũ](#4-dịch-vụ-ai-và-skeleton-cũ)
-- [5. Kiểm thử và bằng chứng](#5-kiểm-thử-và-bằng-chứng)
-- [6. Bản đồ tài liệu và mã nguồn](#6-bản-đồ-tài-liệu-và-mã-nguồn)
-- [7. Bàn giao cho phiên AI khác](#7-bàn-giao-cho-phiên-ai-khác)
-- [8. Graphify và công cụ CLI](#8-graphify-và-công-cụ-cli)
-- [9. Dữ liệu, bảo mật và xử lý lỗi](#9-dữ-liệu-bảo-mật-và-xử-lý-lỗi)
-- [10. Việc còn lại và điều kiện nghiệm thu](#10-việc-còn-lại-và-điều-kiện-nghiệm-thu)
+- [LinguaFlow — Tiếng Anh lớp 6](#linguaflow--tiếng-anh-lớp-6)
+  - [Mục lục](#mục-lục)
+  - [1. Chọn đúng thư mục và bản ứng dụng](#1-chọn-đúng-thư-mục-và-bản-ứng-dụng)
+  - [2. Chạy bản nhóm để dùng thử](#2-chạy-bản-nhóm-để-dùng-thử)
+    - [Chuẩn bị](#chuẩn-bị)
+    - [Tài khoản](#tài-khoản)
+    - [Kiểm tra và dừng](#kiểm-tra-và-dừng)
+  - [3. Hướng dẫn sử dụng chính](#3-hướng-dẫn-sử-dụng-chính)
+    - [Học sinh](#học-sinh)
+    - [Giáo viên, phụ huynh và quản trị viên](#giáo-viên-phụ-huynh-và-quản-trị-viên)
+    - [Nhập học liệu](#nhập-học-liệu)
+  - [4. Dịch vụ AI và skeleton cũ](#4-dịch-vụ-ai-và-skeleton-cũ)
+    - [Dịch vụ gợi ý tùy chọn ở cổng 8000](#dịch-vụ-gợi-ý-tùy-chọn-ở-cổng-8000)
+    - [Skeleton cũ ở cổng 4000](#skeleton-cũ-ở-cổng-4000)
+  - [5. Kiểm thử và bằng chứng](#5-kiểm-thử-và-bằng-chứng)
+    - [Kiểm thử bản nhóm](#kiểm-thử-bản-nhóm)
+    - [Kiểm thử skeleton](#kiểm-thử-skeleton)
+    - [Bằng chứng gần nhất ngày 07/12/2026](#bằng-chứng-gần-nhất-ngày-07122026)
+  - [6. Bản đồ tài liệu và mã nguồn](#6-bản-đồ-tài-liệu-và-mã-nguồn)
+  - [7. Bàn giao cho phiên AI khác](#7-bàn-giao-cho-phiên-ai-khác)
+    - [Thứ tự đọc tối thiểu](#thứ-tự-đọc-tối-thiểu)
+    - [Khôi phục trạng thái trước khi sửa](#khôi-phục-trạng-thái-trước-khi-sửa)
+    - [Những điều phiên tiếp theo cần biết](#những-điều-phiên-tiếp-theo-cần-biết)
+    - [Nội dung có thể gửi cho phiên AI tiếp quản](#nội-dung-có-thể-gửi-cho-phiên-ai-tiếp-quản)
+  - [8. Graphify và công cụ CLI](#8-graphify-và-công-cụ-cli)
+    - [Truy vấn đồ thị mã](#truy-vấn-đồ-thị-mã)
+    - [Huy động công cụ AI](#huy-động-công-cụ-ai)
+  - [9. Dữ liệu, bảo mật và xử lý lỗi](#9-dữ-liệu-bảo-mật-và-xử-lý-lỗi)
+    - [Bảo toàn dữ liệu](#bảo-toàn-dữ-liệu)
+    - [Lỗi thường gặp](#lỗi-thường-gặp)
+  - [10. Việc còn lại và điều kiện nghiệm thu](#10-việc-còn-lại-và-điều-kiện-nghiệm-thu)
+  - [Nhật ký README](#nhật-ký-readme)
 
 ## 1. Chọn đúng thư mục và bản ứng dụng
 
