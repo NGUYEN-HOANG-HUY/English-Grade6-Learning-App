@@ -83,4 +83,4 @@ progress{width:100%;height:14px;accent-color:var(--teal)}
 .heat th.given{text-decoration:underline 2px var(--teal);text-underline-offset:4px}
 .heat .cell{min-height:0;padding:3px 0;border-radius:6px;font-weight:600}.na{color:#9aa4a3}
 details.card>summary{cursor:pointer;list-style-position:outside}details.card>summary h2{display:inline}details.card[open]>summary{margin-bottom:18px}
-@media(max-width:580px){.chmap{grid-template-columns:repeat(4,minmax(0,1fr))}.ring-row{flex-wrap:wrap}.cols{gap:4px}}
+@media(max-width:580px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.stat>b{font-size:1.4rem}.chmap{grid-template-columns:repeat(4,minmax(0,1fr))}.ring-row{flex-wrap:wrap}.cols{gap:4px}}

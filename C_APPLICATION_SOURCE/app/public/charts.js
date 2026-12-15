@@ -49,12 +49,12 @@ const Charts = (() => {
   }
 
   // Vertical columns. Each item: {label, good, total, title}. Wrong part sits on top of the correct part.
-  function columns(items, { max, caption, goodText = 'Đúng', badText = 'Sai' } = {}) {
+  function columns(items, { max, caption, goodText = 'Đúng', badText = 'Sai', totalOnly = false } = {}) {
     const top = max || Math.max(1, ...items.map(i => i.total));
     const summary = items.map(i => `${i.label}: ${i.good}/${i.total}`).join(', ');
     return `<div class="cols" role="img" aria-label="${esc(caption + ': ' + summary)}">${items.map(i => `
       <div class="col" title="${esc(i.title || i.label)} · ${i.good}/${i.total}">
-        <span class="num">${i.total ? i.good + '/' + i.total : '–'}</span>
+        <span class="num">${!i.total ? '–' : totalOnly ? i.total : i.good + '/' + i.total}</span>
         <div class="bar"><i class="bad" style="height:${pct(i.total - i.good, top)}%"></i><i class="good" style="height:${pct(i.good, top)}%"></i></div>
         <span class="lbl">${esc(i.label)}</span></div>`).join('')}</div>${legend([['good', goodText], ['bad', badText]])}`;
   }

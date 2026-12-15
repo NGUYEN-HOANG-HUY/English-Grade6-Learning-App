@@ -70,10 +70,10 @@ try {
   }
   await page.getByText('3/3 câu đúng').waitFor();
   await action('home').click();
-  await page.locator('.practice-log').getByText('fill',{exact:false}).first().waitFor();
+  await page.locator('.practice-log').getByText('fill',{exact:false}).first().waitFor({state:'attached'});
   assert.equal(await page.locator('.practice-log .item').count(),3);
   await page.reload();
-  await page.locator('.practice-log .item').first().waitFor();
+  await page.locator('.practice-log .item').first().waitFor({state:'attached'});
   assert.equal(await page.locator('.practice-log .item').count(),3);
   await action('unit:2').waitFor();
   assert.ok(await action('unit:2').isEnabled());
@@ -83,6 +83,7 @@ try {
     if (role!=='admin') await page.getByText('Đã hoàn thành 1/16 chương').waitFor();
     if (role==='teacher') {
       assert.equal(await page.locator('.practice-log .item').count(),3);
+      await page.locator('details.card summary').first().click();
       await page.locator('details.item summary').first().click();
       await page.getByText(notebook.writing).waitFor();
       await page.getByText(notebook.project).waitFor();

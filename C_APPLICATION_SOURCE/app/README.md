@@ -131,7 +131,9 @@ không xóa dữ liệu để tạo lại tài khoản.
    rồi bấm **Nộp bài** ở câu cuối.
 6. Xem điểm và giải thích. Đúng 3/3 sẽ hoàn thành chương và mở mục tiếp theo trong học kỳ.
    Nếu chưa đạt, ôn lại và làm lại.
-7. Trở về trang chính để xem lịch sử và đèn trạng thái.
+7. Trở về trang chính. Mục **Tiến độ của em** có 4 ô số liệu, bản đồ 16 chương
+   (Đã xong / Đang làm / Chưa học), điểm 10 lượt kiểm tra gần nhất và số câu luyện thêm
+   đúng/sai trong 7 ngày qua (theo ngày UTC). Lịch sử chi tiết nằm trong mục **Lịch sử làm bài**, bấm để mở.
 
 Bài kiểm tra chỉ được lưu khi nộp. Sổ học tập chỉ lưu khi bấm lưu.
 Lựa chọn đang làm dở và phần văn bản chưa lưu có thể mất khi tải lại trang.
@@ -156,7 +158,10 @@ có thể nhập không dấu như `dong phuc`. Kết quả kèm bài học liê
 1. Đăng nhập teacher, mở bảng lớp.
 2. Chọn chương trong phần giao bài và bấm **Giao bài**.
 3. Học sinh trong lớp thấy nhãn **Được giao** trên thẻ chương.
-4. Xem tiến độ, lịch sử điểm và sổ học tập của học sinh trong lớp phụ trách.
+4. Mục **Tiến độ cả lớp** ở đầu trang: sĩ số, trung bình chương xong, số em xong hết bài đã giao,
+   số em đang làm dở; bản đồ nhiệt học sinh × chương (Đạt / điểm lượt gần nhất / chưa làm,
+   chương đã giao có gạch dưới) và số học sinh hoàn thành từng chương.
+   Lịch sử điểm và sổ học tập của từng em nằm trong thẻ tên em, bấm để mở.
 5. Bấm **Cập nhật tiến độ** khi muốn lấy dữ liệu mới.
 
 Giao bài không bỏ qua điều kiện mở khóa chương. Bản hiện tại có lớp mẫu 6A,
@@ -165,7 +170,7 @@ chưa có giao diện tạo nhiều lớp, thêm học sinh hoặc chuyển lớ
 ### Phụ huynh
 
 1. Đăng nhập parent.
-2. Xem số mục đã hoàn thành trên tổng 16 mục và tên các bài đã xong.
+2. Xem vòng tròn % hoàn thành trên 16 chương, thanh tiến độ Tập 1 / Tập 2 và bản đồ chương đã xong.
 3. Bấm **Cập nhật tiến độ** sau khi học sinh nộp bài.
 
 Phụ huynh chỉ có quyền đọc tiến độ khi liên kết đang hoạt động.
@@ -174,6 +179,8 @@ Liên kết ban đầu là dữ liệu giả để demo, không phải bằng ch
 
 ### Quản trị viên
 
+- Mục **Tổng quan**: tổng tài khoản, đang hoạt động, đã khóa, trạng thái liên kết; số tài khoản
+  đang hoạt động theo vai trò và số hoạt động mỗi ngày trong 7 ngày (tính trên 50 dòng nhật ký gần nhất).
 - Khóa hoặc mở khóa tài khoản mẫu. Không tự khóa chính tài khoản đang đăng nhập.
 - Xác minh hoặc thu hồi liên kết mẫu parent–student.
 - Xem nhật ký đăng nhập và thao tác quản trị.
@@ -370,7 +377,7 @@ C_APPLICATION_SOURCE/
     ├── exercises.mjs               Các dạng bài luyện bổ sung
     ├── content.mjs                 Nhập, phiên bản và phát hành học liệu
     ├── videos.mjs                  Video hệ thống/lớp theo Unit và kỹ năng (CR-001)
-    ├── public/                     HTML, CSS, JavaScript giao diện
+    ├── public/                     HTML, CSS, JavaScript giao diện; charts.js vẽ đồ thị tiến độ (không thư viện)
     ├── *.test.mjs                  Kiểm thử tự động
     ├── browser.e2e.mjs             Kiểm thử Chrome
     ├── STATUS.md                   Đối chiếu phạm vi và bằng chứng

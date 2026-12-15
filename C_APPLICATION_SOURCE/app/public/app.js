@@ -102,10 +102,10 @@ function studentProgress() {
 function people() {
   const teacher = state.user.role==='teacher';
   return `<h1>${teacher?'Lớp học của tôi':'Tiến độ của con'}</h1>
+    ${teacher && state.students?.length ? classProgress() : ''}
     ${teacher ? `<form id="assign" class="card stack"><h2>Giao bài cho lớp</h2><label>Chọn chương<select name="unitId">${state.units.map(u=>`<option value="${u.id}">${u.id} · ${esc(u.title)}</option>`).join('')}</select></label><div><button class="primary">Giao bài</button></div>
     <p>Đã giao · ${state.assignments.map(a=>title(a.unitId)).join(', ')||'Chưa có bài'}</p></form>${videoAdmin()}` : ''}
-    ${teacher && state.students?.length ? classProgress() : ''}
-    ${state.students?.map(s=>teacher ? `<details class="card"><summary><h2>${esc(s.name)} · ${s.completed.length}/16 chương</h2></summary>
+    ${state.students?.map(s=>teacher ? `<details class="card"><summary><h2>${esc(s.name)} · Đã hoàn thành ${s.completed.length}/16 chương</h2></summary>
     <div class="stack">${historyList(s.history)}${teacherNotebook(s.journal)}${practiceLog(s.practiceHistory)}</div></details>` : childProgress(s)).join('')
       ||'<p>Chưa có học sinh được liên kết. Vui lòng liên hệ nhà trường.</p>'}${teacher?glossaryForm():''}${btn('Cập nhật tiến độ','home')}`;
 }
@@ -113,7 +113,7 @@ function childProgress(s) {
   const term = t => state.units.filter(u=>u.term===t);
   const done = s.completed.length;
   return `<section class="card stack"><h2>${esc(s.name)}</h2>
-    <div class="row ring-row">${Charts.ring(done,16,'Hoàn thành cả năm')}<div class="stack tight"><b>Con đã hoàn thành ${done}/16 chương</b>
+    <div class="row ring-row">${Charts.ring(done,16,'Hoàn thành cả năm')}<div class="stack tight"><b>Đã hoàn thành ${done}/16 chương</b>
     <p class="muted">Một chương tính là hoàn thành khi con làm bài kiểm tra cuối chương đúng hết.</p></div></div>
     <h3>Theo từng tập sách</h3>${Charts.bars([1,2].map(t=>({label:'Tập '+t,value:term(t).filter(u=>s.completed.includes(u.id)).length,max:term(t).length})))}
     <h3>Danh sách chương</h3>${Charts.chapterMap(Charts.chapterStates(state.units,s.completed,[]))}
@@ -175,7 +175,7 @@ function adminOverview() {
     <div class="columns"><div class="stack"><h3>Tài khoản theo vai trò (đang hoạt động / tổng)</h3>
     ${Charts.bars(Object.entries(roles).map(([role,label])=>{const list=users.filter(u=>u.role===role);return {label,value:list.filter(u=>u.active).length,max:list.length};}))}</div>
     <div class="stack"><h3>Hoạt động 7 ngày qua</h3>
-    ${Charts.columns(Charts.byDay(state.audit,7,new Date(),a=>!/^(Khóa|Thu hồi) /.test(a.action)),{caption:'Số hoạt động mỗi ngày',goodText:'Hoạt động thường',badText:'Khóa / thu hồi'})}
+    ${Charts.columns(Charts.byDay(state.audit,7,new Date(),a=>!/^(Khóa|Thu hồi) /.test(a.action)),{caption:'Số hoạt động mỗi ngày',goodText:'Hoạt động thường',badText:'Khóa / thu hồi',totalOnly:true})}
     <p class="muted">Tính trên 50 dòng nhật ký gần nhất.</p></div></div></section>`;
 }
 function contentAdmin() {
