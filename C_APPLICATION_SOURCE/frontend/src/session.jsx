@@ -1,34 +1,23 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { demoAccount, demoPassword, demoProfiles, normalizeUsername, readDemoProfile, validatePasswordChange } from './demo-auth'
+import { createContext, useContext, useRef, useState } from 'react'
+import { api } from './api'
+import { demoAccount, demoPassword, readDemoProfile, validatePasswordChange } from './demo-auth'
 
+// Who is in the student workspace: the offline sample account, or a student signed in on the
+// app server (`server: true`; the real session is the HttpOnly cookie, this is only for display).
 const sessionKey = 'english6-demo-session-v1'
-const profilesKey = 'english6-demo-profiles-v1'
 const SessionContext = createContext(null)
 
-function readStored(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key))
-  } catch { return null }
-}
-
 function readSession() {
-  const value = readStored(sessionKey)
-  return value?.id === demoAccount.id ? demoAccount : readDemoProfile(value)
-}
-
-function saveProfiles(accounts) {
-  try { localStorage.setItem(profilesKey, JSON.stringify([...accounts.values()].filter(account => account.id !== demoAccount.id))) }
-  catch { /* The current tab still has the profile. */ }
+  let value = null
+  try { value = JSON.parse(localStorage.getItem(sessionKey)) } catch { /* storage unavailable */ }
+  if (value?.id === demoAccount.id) return demoAccount
+  const profile = readDemoProfile(value)
+  return profile && value.server === true ? { ...profile, server: true } : profile
 }
 
 export function DemoSessionProvider({ children }) {
   const [session, setSession] = useState(readSession)
-  const [accounts] = useState(() => demoProfiles(readStored(profilesKey), session))
-  const passwords = useRef(new Map())
-  const passwordFor = account => passwords.current.get(account.id) ?? demoPassword
-
-  // Retain profiles from older versions that saved the signed-in session only.
-  useEffect(() => { saveProfiles(accounts) }, [accounts])
+  const samplePassword = useRef(demoPassword)
 
   function changeSession(account) {
     setSession(account)
@@ -38,37 +27,31 @@ export function DemoSessionProvider({ children }) {
     } catch { /* storage unavailable */ }
   }
 
-  function registerDemo(name, username, password) {
-    const alias = normalizeUsername(username)
-    const account = { id: globalThis.crypto?.randomUUID?.() ?? `student-${Date.now()}`, username: alias, name: name.trim() }
-    accounts.set(alias, account)
-    passwords.current.set(account.id, password)
-    saveProfiles(accounts)
-    return alias
-  }
-
-  function loginDemo(username, password) {
-    const account = accounts.get(normalizeUsername(username))
-    if (!account || password !== passwordFor(account)) return false
-    changeSession(account)
-    return true
-  }
-
-  function changeDemoPassword(values) {
+  async function changePassword(values) {
     if (!session) return { current: 'Em cần đăng nhập để đổi mật khẩu.' }
-    const errors = validatePasswordChange(values, passwordFor(session))
-    if (!Object.keys(errors).length) passwords.current.set(session.id, values.password)
-    return errors
+    if (!session.server) {
+      const errors = validatePasswordChange(values, samplePassword.current)
+      if (!Object.keys(errors).length) samplePassword.current = values.password
+      return errors
+    }
+    if (values.password !== values.confirmation) return { confirmation: 'Mật khẩu xác nhận không khớp.' }
+    try {
+      await api('/api/account', { name: session.name, currentPassword: values.current, newPassword: values.password })
+      return {}
+    } catch (error) {
+      return { [error.message.startsWith('Mật khẩu mới') ? 'password' : 'current']: error.message }
+    }
   }
 
   return <SessionContext.Provider value={{
     session,
-    hasAccount: username => accounts.has(normalizeUsername(username)),
-    registerDemo,
-    loginDemo,
-    changeDemoPassword,
-    openSampleAccount: () => { passwords.current.delete(demoAccount.id); changeSession(demoAccount) },
-    logout: () => changeSession(null),
+    changePassword,
+    startServerSession: user => changeSession({ id: user.id, username: user.id, name: user.name, server: true }),
+    openSampleAccount: () => { samplePassword.current = demoPassword; changeSession(demoAccount) },
+    logout: () => {
+      if (session?.server) api('/api/logout', {}).catch(() => { /* already signed out on the server */ })
+      changeSession(null)
+    },
   }}>{children}</SessionContext.Provider>
 }
 

@@ -12,15 +12,6 @@ export function readDemoProfile(value) {
   return { id: value.id, username, name: value.name }
 }
 
-export function demoProfiles(saved, session) {
-  const profiles = new Map([[demoAccount.username, demoAccount]])
-  for (const value of [...(Array.isArray(saved) ? saved : []), session]) {
-    const profile = readDemoProfile(value)
-    if (profile && profile.id !== demoAccount.id && !profiles.has(profile.username)) profiles.set(profile.username, profile)
-  }
-  return profiles
-}
-
 function validateNewPassword(password, confirmation) {
   const errors = {}
   if (!password.trim()) errors.password = 'Em hãy nhập mật khẩu.'
@@ -28,16 +19,6 @@ function validateNewPassword(password, confirmation) {
   if (!confirmation.trim()) errors.confirmation = 'Em hãy nhập lại mật khẩu.'
   else if (confirmation !== password) errors.confirmation = 'Mật khẩu xác nhận không khớp.'
   return errors
-}
-
-export function validateRegistration({ name, username, password, confirmation }, hasAccount) {
-  const errors = {}
-  const alias = normalizeUsername(username)
-  if (!name.trim()) errors.name = 'Em hãy nhập họ và tên.'
-  if (!alias) errors.username = 'Em hãy nhập tên đăng nhập.'
-  else if (!/^[a-z0-9._-]{3,24}$/.test(alias)) errors.username = 'Dùng 3–24 ký tự: chữ không dấu, số, dấu chấm, gạch ngang hoặc gạch dưới.'
-  else if (hasAccount(alias)) errors.username = 'Tên đăng nhập này đã được dùng. Em hãy chọn tên khác.'
-  return { ...errors, ...validateNewPassword(password, confirmation) }
 }
 
 export function validatePasswordChange({ current, password, confirmation }, expectedPassword) {

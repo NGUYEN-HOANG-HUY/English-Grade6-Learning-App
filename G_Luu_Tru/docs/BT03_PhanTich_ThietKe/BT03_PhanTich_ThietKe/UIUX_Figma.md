@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Người phụ trách | TV3 Nguyễn Hoàng Huy (UI/UX-QA) — WBS 1.3.4 Hệ thống thiết kế, 1.3.5 Prototype Figma |
-| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5; link mới và bấm thử lại lúc 22:20) |
+| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5; link mới và bấm thử lại lúc 22:20; frontend React nối API, mục 5.3) |
 | Nguồn | UX-001 Design System, UX-002 Wireframes, prototype HTML, ứng dụng thật tại `C_APPLICATION_SOURCE/app`, Figma Make "Ứng dụng học tiếng Anh" |
 | Trạng thái | Dự thảo. Đã có link Figma Make và kết quả bấm thử (mục 5); còn lỗi cần sửa trên Figma Make. |
 
@@ -140,6 +140,12 @@ Dán lần lượt vào ô chat của Figma Make (cần đăng nhập tài kho�
 
 ### 5.3 Việc còn lại
 - 16/12/2026: frontend React đã dựng lại theo prototype này (mã gốc lấy từ sourcemap, lưu `G_Luu_Tru/figma-make-export/`). Bản React đã sửa F-16 (chữ ≥ 14 px, nhãn và ô nhập 16 px; chưa đạt 16 px cho mọi chữ thân), F-17, F-18 và thêm trang 3 vai trò (F-20). Bản Figma Make vẫn còn các lỗi này.
+- 16/12/2026 (giai đoạn 1 nối API, nhánh `feature/1.3.7.1-frontend-api`, chưa merge): frontend React gọi API của app 4100 qua proxy `/api`. Khác với Figma Make:
+  - Đăng nhập kiểm tra tài khoản trên máy chủ rồi chuyển đến trang theo vai trò (Học sinh `/hoc`, Giáo viên `/giao-vien`, Phụ huynh `/phu-huynh`, Quản trị `/quan-tri`); nút "Dùng tài khoản mẫu" vẫn giữ để xem góc học tập không cần máy chủ. Bỏ 3 nút xem thử vai trò.
+  - Trang Đăng ký không còn biểu mẫu, chỉ báo "tài khoản do giáo viên hoặc quản trị viên cấp", vì app không có API tự đăng ký. Cần cập nhật màn này trên Figma Make cho khớp.
+  - Trang Giáo viên, Phụ huynh, Quản trị dùng dữ liệu thật: giáo viên giao Unit; phụ huynh chỉ thấy con khi liên kết còn hiệu lực; quản trị khóa/mở tài khoản, xác minh/thu hồi liên kết, xem nhật ký.
+  - Đổi mật khẩu với tài khoản thật cần 12–128 ký tự (Figma: 6 ký tự).
+  - Đã bấm thử trên trình duyệt với app tạm (database trong bộ nhớ): đăng nhập 4 vai trò, giao Unit, thu hồi liên kết, đăng xuất đều đạt. Phần học của học sinh vẫn dùng học liệu mẫu của Figma.
 - Sửa F-16 → F-20 trên Figma Make bằng các prompt ở 5.2, rồi bấm thử lại.
-- Thống nhất màu chính giữa Figma Make (`#2563eb`) và frontend React (`#1d4ed8`, ADR-008).
+- Màu chính: frontend React đã theo Figma Make (`#2563eb`); ADR-008 vẫn ghi `#1d4ed8`, cần cập nhật ADR.
 - Connector Figma của tài khoản TV3 (gói Starter, ghế View) chưa đọc được file Make qua API; muốn lấy mã/thiết kế tự động cần chia sẻ file cho tài khoản này.
