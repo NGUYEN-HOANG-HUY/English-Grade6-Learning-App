@@ -1,0 +1,91 @@
+# LinguaFlow AI Development Assistant — Policy (v0.1, 2026-12-01)
+# Policy Engine đánh giá theo thứ tự: deny > ask > allow. Không khớp gì => deny.
+# Xem: ../architecture/AI-002_AI_DEV_ASSISTANT_ARCHITECTURE.md §6
+
+version: 1
+
+workspace:
+  root: "."                     # thư mục gốc repo
+  read:
+    allow:
+      - "C_APPLICATION_SOURCE/**"
+      - "B_AI_ASSISTANT/**"
+      - "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/**"
+      - "E_TESTING_QUALITY_ASSURANCE/**"
+      - "F_DEPLOYMENT_AND_OPERATIONS/**"
+      - "D_EDUCATIONAL_CONTENT/curriculum/**"
+      - "D_EDUCATIONAL_CONTENT/knowledge-points/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+    deny:
+      - "**/.env"
+      - "**/.env.*"
+      - "!**/.env.example"
+      - "**/*.pem"
+      - "**/*.key"
+      - "**/secrets/**"
+      - ".git/**"
+      - "**/node_modules/**"
+      - "**/.venv/**"
+      - "**/students*"
+      - "**/*.sqlite"
+  write:
+    mode: ask                   # mọi lần ghi đều cần người duyệt
+    allow:
+      - "C_APPLICATION_SOURCE/**"
+      - "E_TESTING_QUALITY_ASSURANCE/**"
+      - "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/**"
+    deny:
+      - "C_APPLICATION_SOURCE/database/prisma/migrations/**"   # migration chỉ người viết
+      - "**/package-lock.json"
+      - ".github/**"
+      - "B_AI_ASSISTANT/policies/**"                            # agent không tự sửa policy
+
+commands:
+  mode: ask
+  allow:                        # khớp chính xác tiền tố, không cho nối lệnh
+    - "npm test"
+    - "npm run test"
+    - "npm run lint"
+    - "npm run typecheck"
+    - "npx vitest run"
+    - "npx tsc --noEmit"
+    - "pytest"
+    - "python -m pytest"
+    - "git status"
+    - "git diff"
+    - "git log --oneline"
+  deny_patterns:
+    - "rm "
+    - "del "
+    - "rmdir"
+    - "git push"
+    - "git reset"
+    - "git checkout"
+    - "curl"
+    - "wget"
+    - "npm publish"
+    - "npm install"
+    - "pip install"
+    - "|"
+    - ">"
+    - ";"
+    - "&&"
+    - "`"
+    - "$("
+
+limits:
+  max_steps_per_task: 8
+  max_command_seconds: 30
+  max_read_bytes_per_task: 204800
+  max_files_per_patch: 5
+
+secrets_redaction:               # áp dụng cho log đầu vào và đầu ra công cụ
+  patterns:
+    - "(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*\\S+"
+    - "postgres(ql)?://[^\\s]+"
+    - "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+
+audit:
+  path: "B_AI_ASSISTANT/audit/logs/"   # thư mục log, nằm trong .gitignore
+  hash_chain: true

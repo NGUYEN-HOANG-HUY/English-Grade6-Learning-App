@@ -1,0 +1,13 @@
+use { table identity.class_members }       from '../tables/identity/class_members.dbml'
+use { table identity.classes }              from '../tables/identity/classes.dbml'
+use { table identity.parent_student_links } from '../tables/identity/parent_student_links.dbml'
+use { table identity.roles }                from '../tables/identity/roles.dbml'
+use { table identity.teacher_assignments } from '../tables/identity/teacher_assignments.dbml'
+use { table identity.users }                from '../tables/identity/users.dbml'
+use * from '../relationships/silver.dbml'
+
+Project identity_access {
+  Note: 'LinguaFlow identity, class membership and verified parent access'
+  erd_schema_version: '7'
+  erd_show_fk_edges: 'true'
+}

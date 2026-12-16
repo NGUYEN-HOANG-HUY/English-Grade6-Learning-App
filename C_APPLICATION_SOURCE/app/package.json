@@ -1,0 +1,12 @@
+{
+  "name": "linguaflow-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs",
+    "test:e2e": "node browser.e2e.mjs"
+  }
+}

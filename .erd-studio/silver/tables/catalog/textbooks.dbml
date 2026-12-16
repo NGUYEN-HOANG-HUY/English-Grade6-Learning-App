@@ -1,0 +1,13 @@
+Table catalog.textbooks [
+  role: 'domain-dim',
+  grain: 'One row per textbook family',
+  purpose: 'Identifies the grade, subject book and publisher independent of a release version',
+  decisions: 'Volume 1 and volume 2 are child records, not separate textbook families',
+  open_questions: 'Confirm publisher metadata for the production seed'
+] {
+  id        UUID        [pk, not null, default: `gen_random_uuid()`]
+  code      VARCHAR(30) [not null, unique]
+  title     VARCHAR(160) [not null]
+  publisher VARCHAR(120)
+  grade     SMALLINT    [not null]
+}

@@ -1,0 +1,22 @@
+Table identity.parent_student_links [
+  role: 'factless-fact',
+  grain: 'One row per verified parent-student relationship',
+  purpose: 'Scopes read-only parent access to an approved student relationship',
+  decisions: 'Revocation changes status and preserves audit history instead of hard deletion',
+  open_questions: 'Confirm whether one student may have more than one active guardian link'
+] {
+  Note: 'School-verified relationship between a parent or guardian and a student'
+
+  id            UUID          [pk, not null, default: `gen_random_uuid()`]
+  parent_id     UUID          [foreign_key: 'true', not null]
+  student_id    UUID          [foreign_key: 'true', not null]
+  verified_by_id UUID         [foreign_key: 'true', not null]
+  status        VARCHAR(16)   [not null, default: `ACTIVE`]
+  created_at    TIMESTAMP     [not null, default: `now()`]
+  verified_at   TIMESTAMP     [not null, default: `now()`]
+  revoked_at    TIMESTAMP
+
+  indexes {
+    (parent_id, student_id) [unique]
+  }
+}

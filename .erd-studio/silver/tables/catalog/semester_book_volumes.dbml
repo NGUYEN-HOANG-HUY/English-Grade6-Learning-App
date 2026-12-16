@@ -1,0 +1,16 @@
+Table catalog.semester_book_volumes [
+  role: 'factless-fact',
+  grain: 'One row per semester-to-textbook-volume mapping',
+  purpose: 'Makes the default mapping explicit while allowing a school calendar override',
+  decisions: 'The mapping is configuration; lesson content remains versioned and immutable',
+  open_questions: 'Confirm whether a semester may use multiple volumes in a future release'
+] {
+  id                UUID    [pk, not null, default: `gen_random_uuid()`]
+  semester_id       UUID    [foreign_key: 'true', not null]
+  textbook_volume_id UUID    [foreign_key: 'true', not null]
+  is_default        BOOLEAN [not null, default: true]
+
+  indexes {
+    (semester_id, textbook_volume_id) [unique]
+  }
+}

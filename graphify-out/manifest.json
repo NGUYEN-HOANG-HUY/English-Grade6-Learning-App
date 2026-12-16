@@ -1,0 +1,302 @@
+{
+  "B_AI_ASSISTANT/audit/audit-event.schema.json": {
+    "mtime": 1796141468.9330535,
+    "seen": 1796493391.6958704,
+    "ast_hash": "0898bf98c3cc7c8fbf83fe06464bbad8",
+    "semantic_hash": "0898bf98c3cc7c8fbf83fe06464bbad8"
+  },
+  "B_AI_ASSISTANT/policies/policy.yaml": {
+    "mtime": 1796213406.3593013,
+    "seen": 1796493391.695878,
+    "ast_hash": "62a15070c1eec0875dfeeb4b2998dabe",
+    "semantic_hash": "62a15070c1eec0875dfeeb4b2998dabe"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml": {
+    "mtime": 1796141523.1932094,
+    "seen": 1796493391.6958818,
+    "ast_hash": "045477221087cd7ce966fea8e9f146a1",
+    "semantic_hash": "045477221087cd7ce966fea8e9f146a1"
+  },
+  "AGENTS.md": {
+    "mtime": 1796325142.0850327,
+    "seen": 1796493391.6958835,
+    "ast_hash": "a5f9f13008381ce821c8c7dd06df07ec",
+    "semantic_hash": "a5f9f13008381ce821c8c7dd06df07ec"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/ai/AI-001_AI_TUTOR_ARCHITECTURE.md": {
+    "mtime": 1796212269.955836,
+    "seen": 1796493391.6958847,
+    "ast_hash": "250ced323deb57d3eb650ab6c432fdcf",
+    "semantic_hash": "250ced323deb57d3eb650ab6c432fdcf"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/API-001_API_SPEC.md": {
+    "mtime": 1796477552.4517572,
+    "seen": 1796493391.6958861,
+    "ast_hash": "6d2991a3b089f6c1bcb8af07c3585fbc",
+    "semantic_hash": "6d2991a3b089f6c1bcb8af07c3585fbc"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ARC-000_COMPETITOR_ARCHITECTURE_STUDY.md": {
+    "mtime": 1796212269.250969,
+    "seen": 1796493391.6958876,
+    "ast_hash": "da14e9b91a6d17269bfb3fd7aad8c90b",
+    "semantic_hash": "da14e9b91a6d17269bfb3fd7aad8c90b"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ARC-001_SYSTEM_CONTEXT.md": {
+    "mtime": 1796477394.1327996,
+    "seen": 1796493391.6958888,
+    "ast_hash": "f90f1dc9336ccb504974c6f847dcb111",
+    "semantic_hash": "f90f1dc9336ccb504974c6f847dcb111"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ARC-002_CONTAINER.md": {
+    "mtime": 1796477395.6717863,
+    "seen": 1796493391.6958897,
+    "ast_hash": "653614743cc7a3f6f9f6392cc2a29826",
+    "semantic_hash": "653614743cc7a3f6f9f6392cc2a29826"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ARC-003_COMPONENT.md": {
+    "mtime": 1796477396.8899283,
+    "seen": 1796493391.6958907,
+    "ast_hash": "7b166fa7f1bfe7d873bd6cd772518429",
+    "semantic_hash": "7b166fa7f1bfe7d873bd6cd772518429"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ARC-004_SEQUENCE_ACTIVITY.md": {
+    "mtime": 1796212269.335029,
+    "seen": 1796493391.6958919,
+    "ast_hash": "cb20853c6ad9a6b21830d345fa508db8",
+    "semantic_hash": "cb20853c6ad9a6b21830d345fa508db8"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/DB-001_ERD.md": {
+    "mtime": 1796477553.555554,
+    "seen": 1796493391.6958935,
+    "ast_hash": "ceb051140a5ed6c17379c3e96267bdcd",
+    "semantic_hash": "ceb051140a5ed6c17379c3e96267bdcd"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/DB-002_DATA_DICTIONARY.md": {
+    "mtime": 1796477554.7061787,
+    "seen": 1796493391.6958945,
+    "ast_hash": "1b60f1c5f7169aded36e19a95f6b504c",
+    "semantic_hash": "1b60f1c5f7169aded36e19a95f6b504c"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/ERD_v1.1_ban_truoc.md": {
+    "mtime": 1796212269.9301703,
+    "seen": 1796493391.695896,
+    "ast_hash": "1941feb4c3e44544bda534dde9a35fb4",
+    "semantic_hash": "1941feb4c3e44544bda534dde9a35fb4"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-001_modular-monolith.md": {
+    "mtime": 1796212269.366577,
+    "seen": 1796493391.695897,
+    "ast_hash": "d0c7ea6a9e917ccdd2136dc82930a6e6",
+    "semantic_hash": "d0c7ea6a9e917ccdd2136dc82930a6e6"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-002_curriculum-versioning.md": {
+    "mtime": 1796212269.3928788,
+    "seen": 1796493391.695898,
+    "ast_hash": "72b375c71e5cf18040c99be6400e9857",
+    "semantic_hash": "72b375c71e5cf18040c99be6400e9857"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-003_server-side-scoring.md": {
+    "mtime": 1796212269.541186,
+    "seen": 1796493391.6958992,
+    "ast_hash": "308c24e41880fadc6d24ec9ec0227015",
+    "semantic_hash": "308c24e41880fadc6d24ec9ec0227015"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-004_local-llm-provider-adapter.md": {
+    "mtime": 1796212269.584485,
+    "seen": 1796493391.6959002,
+    "ast_hash": "87aff0fe49c6bdafeaf845b41d8329f0",
+    "semantic_hash": "87aff0fe49c6bdafeaf845b41d8329f0"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-005_answer-guard.md": {
+    "mtime": 1796212269.6478033,
+    "seen": 1796493391.6959012,
+    "ast_hash": "e53884bcbd5bad6234148e124bc1e5dd",
+    "semantic_hash": "e53884bcbd5bad6234148e124bc1e5dd"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-006_leitner-before-hlr.md": {
+    "mtime": 1796212269.682655,
+    "seen": 1796493391.6959023,
+    "ast_hash": "16b6c1a76c50b8f5e76c05d94478559b",
+    "semantic_hash": "16b6c1a76c50b8f5e76c05d94478559b"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/ADR-007_separate-ai-systems.md": {
+    "mtime": 1796212269.722385,
+    "seen": 1796493391.6959035,
+    "ast_hash": "a75e68d5688f30abec075144ca6fbe6a",
+    "semantic_hash": "a75e68d5688f30abec075144ca6fbe6a"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/README.md": {
+    "mtime": 1796212269.7470589,
+    "seen": 1796493391.6959045,
+    "ast_hash": "b88f413327ab3e66f7e3342025cf1403",
+    "semantic_hash": "b88f413327ab3e66f7e3342025cf1403"
+  },
+  "A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/TEMPLATE.md": {
+    "mtime": 1796212269.807059,
+    "seen": 1796493391.6959062,
+    "ast_hash": "f0704424e954497b95123647c0028c1a",
+    "semantic_hash": "f0704424e954497b95123647c0028c1a"
+  },
+  "B_AI_ASSISTANT/README.md": {
+    "mtime": 1796212268.8905303,
+    "seen": 1796493391.695907,
+    "ast_hash": "a4632df8efd1986fa5c5c3c1934d645b",
+    "semantic_hash": "a4632df8efd1986fa5c5c3c1934d645b"
+  },
+  "B_AI_ASSISTANT/architecture/AI-002_AI_DEV_ASSISTANT_ARCHITECTURE.md": {
+    "mtime": 1796212268.9196117,
+    "seen": 1796493391.695908,
+    "ast_hash": "399ff40bb7c7600bcba9ada06b45ce9f",
+    "semantic_hash": "399ff40bb7c7600bcba9ada06b45ce9f"
+  },
+  "B_AI_ASSISTANT/audit/AUDIT_LOG_SPEC.md": {
+    "mtime": 1796212268.9422052,
+    "seen": 1796493391.6959097,
+    "ast_hash": "a7dcccc449502532d9ba87542f8f03c4",
+    "semantic_hash": "a7dcccc449502532d9ba87542f8f03c4"
+  },
+  "B_AI_ASSISTANT/prompts/SYSTEM_PROMPT.md": {
+    "mtime": 1796458005.5067203,
+    "seen": 1796493391.6959107,
+    "ast_hash": "53fabfd12cf9950d435a052c4837ed55",
+    "semantic_hash": "53fabfd12cf9950d435a052c4837ed55"
+  },
+  "B_AI_ASSISTANT/prompts/TASK_PROMPTS.md": {
+    "mtime": 1796457872.089434,
+    "seen": 1796493391.6959116,
+    "ast_hash": "422410001b1514bd808bcb4c0aab877c",
+    "semantic_hash": "422410001b1514bd808bcb4c0aab877c"
+  },
+  "B_AI_ASSISTANT/tools/TOOLS_SPEC.md": {
+    "mtime": 1796458013.696313,
+    "seen": 1796493391.6959126,
+    "ast_hash": "d399aa83b22c8a3af6e1a36ef28da3c1",
+    "semantic_hash": "d399aa83b22c8a3af6e1a36ef28da3c1"
+  },
+  "Baseline_README.md": {
+    "mtime": 1796212268.4371455,
+    "seen": 1796493391.695914,
+    "ast_hash": "8ee9bcbaa64a67761c21e1d58b4231d2",
+    "semantic_hash": "8ee9bcbaa64a67761c21e1d58b4231d2"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796213406.3782096,
+    "seen": 1796493391.695915,
+    "ast_hash": "669da0fc33d35e19bb975be7779e930f",
+    "semantic_hash": "669da0fc33d35e19bb975be7779e930f"
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796213406.4001873,
+    "seen": 1796493391.6959162,
+    "ast_hash": "3241e64cc2979a9770d0692a3189934d",
+    "semantic_hash": "3241e64cc2979a9770d0692a3189934d"
+  },
+  "C_APPLICATION_SOURCE/README.md": {
+    "mtime": 1796213406.208509,
+    "seen": 1796493391.6959174,
+    "ast_hash": "8873be825880d2b4ab2414169acd2a15",
+    "semantic_hash": "8873be825880d2b4ab2414169acd2a15"
+  },
+  "C_APPLICATION_SOURCE/ai-service/README.md": {
+    "mtime": 1796212269.037974,
+    "seen": 1796493391.6959186,
+    "ast_hash": "bbdae6af724f491b717c95f09bf0f5a8",
+    "semantic_hash": "bbdae6af724f491b717c95f09bf0f5a8"
+  },
+  "C_APPLICATION_SOURCE/backend/README.md": {
+    "mtime": 1796475759.7925508,
+    "seen": 1796493391.6959195,
+    "ast_hash": "bffb7cd1b229db895d4c019010c57e01",
+    "semantic_hash": "bffb7cd1b229db895d4c019010c57e01"
+  },
+  "C_APPLICATION_SOURCE/database/README.md": {
+    "mtime": 1796477228.6986132,
+    "seen": 1796493391.6959207,
+    "ast_hash": "e96e5140030976ec57e94b4328a3b381",
+    "semantic_hash": "e96e5140030976ec57e94b4328a3b381"
+  },
+  "C_APPLICATION_SOURCE/frontend/README.md": {
+    "mtime": 1796475759.1588795,
+    "seen": 1796493391.695922,
+    "ast_hash": "464e89ccc1c404a337dc086c85a00868",
+    "semantic_hash": "464e89ccc1c404a337dc086c85a00868"
+  },
+  "C_APPLICATION_SOURCE/shared/README.md": {
+    "mtime": 1796212269.1417236,
+    "seen": 1796493391.6959226,
+    "ast_hash": "183a230eec06a6e575a44fc71008762f",
+    "semantic_hash": "183a230eec06a6e575a44fc71008762f"
+  },
+  "E_TESTING_QUALITY_ASSURANCE/README.md": {
+    "mtime": 1796212270.1741414,
+    "seen": 1796493391.695924,
+    "ast_hash": "2a26f2d9d984e57725c6e011d0e05042",
+    "semantic_hash": "2a26f2d9d984e57725c6e011d0e05042"
+  },
+  "E_TESTING_QUALITY_ASSURANCE/TEST-001_TEST_PLAN.md": {
+    "mtime": 1796477399.585743,
+    "seen": 1796493391.6959252,
+    "ast_hash": "5c2ba92e0ea6fd6001486209316c7562",
+    "semantic_hash": "5c2ba92e0ea6fd6001486209316c7562"
+  },
+  "E_TESTING_QUALITY_ASSURANCE/ai-evaluation/AI-003_AI_EVALUATION_PLAN.md": {
+    "mtime": 1796212270.2418604,
+    "seen": 1796493391.6959262,
+    "ast_hash": "a25235f4bc716d915ebdd6be630d21c3",
+    "semantic_hash": "a25235f4bc716d915ebdd6be630d21c3"
+  },
+  "E_TESTING_QUALITY_ASSURANCE/reports/TEST_REPORT_TEMPLATE.md": {
+    "mtime": 1796212270.2698598,
+    "seen": 1796493391.6959274,
+    "ast_hash": "3d3968c44655fa38acb7882c0e436efd",
+    "semantic_hash": "3d3968c44655fa38acb7882c0e436efd"
+  },
+  "E_TESTING_QUALITY_ASSURANCE/test-cases/TC-001_CORE_TEST_CASES.md": {
+    "mtime": 1796477400.7196572,
+    "seen": 1796493391.6959283,
+    "ast_hash": "e1438e05af62dd260530ff2b080f6f2e",
+    "semantic_hash": "e1438e05af62dd260530ff2b080f6f2e"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/DEP-001_INSTALLATION_GUIDE.md": {
+    "mtime": 1796212270.3129766,
+    "seen": 1796493391.69593,
+    "ast_hash": "4a1f6fcc4f6971d27cf3e9f160656752",
+    "semantic_hash": "4a1f6fcc4f6971d27cf3e9f160656752"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/DEP-002_DEPLOYMENT_GUIDE.md": {
+    "mtime": 1796477627.1958148,
+    "seen": 1796493391.6959312,
+    "ast_hash": "a98e0cb21a9ff11561f18e68fed5fd76",
+    "semantic_hash": "a98e0cb21a9ff11561f18e68fed5fd76"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/README.md": {
+    "mtime": 1796212270.3431072,
+    "seen": 1796493391.6959321,
+    "ast_hash": "6092209bc31848182f4b1244df474bda",
+    "semantic_hash": "6092209bc31848182f4b1244df474bda"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/github-templates/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1796212270.3616424,
+    "seen": 1796493391.695933,
+    "ast_hash": "a0052c1a3cbdf251c6f683f73c1712ba",
+    "semantic_hash": "a0052c1a3cbdf251c6f683f73c1712ba"
+  },
+  "F_DEPLOYMENT_AND_OPERATIONS/runbooks/DEMO_DAY_RUNBOOK.md": {
+    "mtime": 1796477627.936319,
+    "seen": 1796493391.6959345,
+    "ast_hash": "edf0b6f105c0c4d27edbf663f4834a32",
+    "semantic_hash": "edf0b6f105c0c4d27edbf663f4834a32"
+  },
+  "PROJECT_DISCOVERY_REPORT.md": {
+    "mtime": 1796477121.243766,
+    "seen": 1796493391.6959355,
+    "ast_hash": "a5e4d7860e9f062ccb74d051d3841551",
+    "semantic_hash": "a5e4d7860e9f062ccb74d051d3841551"
+  },
+  "README.md": {
+    "mtime": 1796213406.2391703,
+    "seen": 1796493391.6959367,
+    "ast_hash": "918cea1ff6d1f90d4184716e6bd45b0c",
+    "semantic_hash": "918cea1ff6d1f90d4184716e6bd45b0c"
+  }
+}

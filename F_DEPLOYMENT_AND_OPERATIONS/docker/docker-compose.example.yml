@@ -1,0 +1,39 @@
+# LinguaFlow — Docker Compose mẫu (v0.1)
+# Mặc định chỉ chạy PostgreSQL. Bỏ comment các service khi đã có Dockerfile (từ v0.4).
+# Dùng: docker compose -f F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml up -d postgres
+# Không dùng mật khẩu này ngoài máy cá nhân.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: lf-postgres
+    environment:
+      POSTGRES_USER: linguaflow
+      POSTGRES_PASSWORD: linguaflow
+      POSTGRES_DB: linguaflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - lf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linguaflow"]
+      interval: 5s
+      retries: 10
+
+  # backend:
+  #   build: ../../C_APPLICATION_SOURCE/backend
+  #   env_file: ../../C_APPLICATION_SOURCE/backend/.env
+  #   ports: ["4000:4000"]
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+
+  # ai-service:
+  #   build: ../../C_APPLICATION_SOURCE/ai-service
+  #   env_file: ../../C_APPLICATION_SOURCE/ai-service/.env
+  #   ports: ["8000:8000"]
+  #   # Ollama nên chạy trực tiếp trên Windows để tận dụng tài nguyên máy:
+  #   extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  lf_pgdata:

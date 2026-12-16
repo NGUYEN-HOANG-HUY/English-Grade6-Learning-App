@@ -1,0 +1,11 @@
+// LinguaFlow ERD Studio relationships for academic year and textbook volumes.
+use { table catalog.academic_years }         from '../tables/catalog/academic_years.dbml'
+use { table catalog.semesters }              from '../tables/catalog/semesters.dbml'
+use { table catalog.textbooks }              from '../tables/catalog/textbooks.dbml'
+use { table catalog.textbook_volumes }       from '../tables/catalog/textbook_volumes.dbml'
+use { table catalog.semester_book_volumes }  from '../tables/catalog/semester_book_volumes.dbml'
+
+Ref: catalog.semesters.academic_year_id >? catalog.academic_years.id
+Ref: catalog.textbook_volumes.textbook_id >? catalog.textbooks.id
+Ref: catalog.semester_book_volumes.semester_id >? catalog.semesters.id
+Ref: catalog.semester_book_volumes.textbook_volume_id >? catalog.textbook_volumes.id

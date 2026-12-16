@@ -1,0 +1,16 @@
+Table catalog.academic_years [
+  role: 'domain-dim',
+  grain: 'One row per school academic year',
+  purpose: 'Provides the calendar scope for semester and textbook-volume mapping',
+  decisions: 'Calendar dates are configuration, not hard-coded in lesson content',
+  open_questions: 'Confirm the school calendar dates before production seed'
+] {
+  Note: 'Demo academic-year configuration; no real school data'
+
+  id         UUID        [pk, not null, default: `gen_random_uuid()`]
+  code       VARCHAR(9)  [not null, unique]
+  label      VARCHAR(40) [not null]
+  starts_on  DATE        [not null]
+  ends_on    DATE        [not null]
+  is_active  BOOLEAN     [not null, default: true]
+}

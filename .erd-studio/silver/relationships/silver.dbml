@@ -1,0 +1,19 @@
+// LinguaFlow ERD Studio relationships for identity and access.
+use { table identity.class_members }       from '../tables/identity/class_members.dbml'
+use { table identity.classes }              from '../tables/identity/classes.dbml'
+use { table identity.parent_student_links } from '../tables/identity/parent_student_links.dbml'
+use { table identity.roles }                from '../tables/identity/roles.dbml'
+use { table identity.teacher_assignments } from '../tables/identity/teacher_assignments.dbml'
+use { table identity.users }                from '../tables/identity/users.dbml'
+
+Ref: identity.users.role_id >? identity.roles.id
+
+Ref: identity.class_members.class_id >? identity.classes.id
+Ref: identity.class_members.student_id >? identity.users.id
+
+Ref: identity.teacher_assignments.class_id >? identity.classes.id
+Ref: identity.teacher_assignments.teacher_id >? identity.users.id
+
+Ref "parent account": identity.parent_student_links.parent_id >? identity.users.id
+Ref "student account": identity.parent_student_links.student_id >? identity.users.id
+Ref "link verifier": identity.parent_student_links.verified_by_id >? identity.users.id

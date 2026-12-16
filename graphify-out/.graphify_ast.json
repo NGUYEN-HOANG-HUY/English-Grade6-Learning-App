@@ -1,0 +1,753 @@
+{
+  "nodes": [
+    {
+      "id": "b_ai_assistant_policies_policy",
+      "label": "policy.yaml",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_workspace",
+      "label": "workspace",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_workspace_root",
+      "label": "root",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_workspace_read",
+      "label": "read",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_read_allow",
+      "label": "allow",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_read_deny",
+      "label": "deny",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_workspace_write",
+      "label": "write",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_write_mode",
+      "label": "mode",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_write_allow",
+      "label": "allow",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_write_deny",
+      "label": "deny",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_commands",
+      "label": "commands",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L44",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_commands_mode",
+      "label": "mode",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_commands_allow",
+      "label": "allow",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_commands_deny_patterns",
+      "label": "deny_patterns",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_limits",
+      "label": "limits",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L77",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_limits_max_steps_per_task",
+      "label": "max_steps_per_task",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L78",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_limits_max_command_seconds",
+      "label": "max_command_seconds",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L79",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_limits_max_read_bytes_per_task",
+      "label": "max_read_bytes_per_task",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L80",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_limits_max_files_per_patch",
+      "label": "max_files_per_patch",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L81",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_secrets_redaction",
+      "label": "secrets_redaction",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L83",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_secrets_redaction_patterns",
+      "label": "patterns",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L84",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_audit",
+      "label": "audit",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_audit_path",
+      "label": "path",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L90",
+      "_origin": "ast"
+    },
+    {
+      "id": "b_ai_assistant_policies_policy_audit_hash_chain",
+      "label": "hash_chain",
+      "file_type": "code",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L91",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example",
+      "label": "docker-compose.example.yml",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_services",
+      "label": "services",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "label": "postgres",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_image",
+      "label": "image",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_container_name",
+      "label": "container_name",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_environment",
+      "label": "environment",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_user",
+      "label": "POSTGRES_USER",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_password",
+      "label": "POSTGRES_PASSWORD",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_db",
+      "label": "POSTGRES_DB",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_ports",
+      "label": "ports",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_volumes",
+      "label": "volumes",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_postgres_healthcheck",
+      "label": "healthcheck",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_test",
+      "label": "test",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_interval",
+      "label": "interval",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_retries",
+      "label": "retries",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_volumes",
+      "label": "volumes",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "f_deployment_and_operations_docker_docker_compose_example_volumes_lf_pgdata",
+      "label": "lf_pgdata",
+      "file_type": "code",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L39",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_workspace",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace",
+      "target": "b_ai_assistant_policies_policy_workspace_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace",
+      "target": "b_ai_assistant_policies_policy_workspace_read",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace_read",
+      "target": "b_ai_assistant_policies_policy_read_allow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace_read",
+      "target": "b_ai_assistant_policies_policy_read_deny",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace",
+      "target": "b_ai_assistant_policies_policy_workspace_write",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace_write",
+      "target": "b_ai_assistant_policies_policy_write_mode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace_write",
+      "target": "b_ai_assistant_policies_policy_write_allow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_workspace_write",
+      "target": "b_ai_assistant_policies_policy_write_deny",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_commands",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_commands",
+      "target": "b_ai_assistant_policies_policy_commands_mode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_commands",
+      "target": "b_ai_assistant_policies_policy_commands_allow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_commands",
+      "target": "b_ai_assistant_policies_policy_commands_deny_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_limits",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_limits",
+      "target": "b_ai_assistant_policies_policy_limits_max_steps_per_task",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_limits",
+      "target": "b_ai_assistant_policies_policy_limits_max_command_seconds",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_limits",
+      "target": "b_ai_assistant_policies_policy_limits_max_read_bytes_per_task",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_limits",
+      "target": "b_ai_assistant_policies_policy_limits_max_files_per_patch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_secrets_redaction",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_secrets_redaction",
+      "target": "b_ai_assistant_policies_policy_secrets_redaction_patterns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy",
+      "target": "b_ai_assistant_policies_policy_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_audit",
+      "target": "b_ai_assistant_policies_policy_audit_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "b_ai_assistant_policies_policy_audit",
+      "target": "b_ai_assistant_policies_policy_audit_hash_chain",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "B_AI_ASSISTANT/policies/policy.yaml",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_services",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_image",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_container_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_environment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_environment",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_user",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_environment",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_password",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_environment",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_environment_postgres_db",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_ports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_volumes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_services_postgres",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_postgres_healthcheck",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_healthcheck",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_test",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_healthcheck",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_interval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_postgres_healthcheck",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_healthcheck_retries",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_volumes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "f_deployment_and_operations_docker_docker_compose_example_volumes",
+      "target": "f_deployment_and_operations_docker_docker_compose_example_volumes_lf_pgdata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "F_DEPLOYMENT_AND_OPERATIONS/docker/docker-compose.example.yml",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "D:\\English-Grade6-Learning-App\\B_AI_ASSISTANT\\audit\\audit-event.schema.json"
+  ],
+  "extracted_sources": [
+    "D:\\English-Grade6-Learning-App\\B_AI_ASSISTANT\\audit\\audit-event.schema.json",
+    "D:\\English-Grade6-Learning-App\\B_AI_ASSISTANT\\policies\\policy.yaml",
+    "D:\\English-Grade6-Learning-App\\F_DEPLOYMENT_AND_OPERATIONS\\docker\\docker-compose.example.yml"
+  ]
+}

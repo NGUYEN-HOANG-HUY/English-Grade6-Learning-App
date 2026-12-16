@@ -1,0 +1,17 @@
+Table catalog.textbook_volumes [
+  role: 'domain-dim',
+  grain: 'One row per volume of a textbook family',
+  purpose: 'Maps volume 1 and volume 2 to their ordered units',
+  decisions: 'Stable volume codes T1 and T2 are used by curriculum metadata',
+  open_questions: 'Confirm localized display labels before publication'
+] {
+  id         UUID        [pk, not null, default: `gen_random_uuid()`]
+  textbook_id UUID       [foreign_key: 'true', not null]
+  code       VARCHAR(8)  [not null]
+  title      VARCHAR(80) [not null]
+  order_no   SMALLINT    [not null]
+
+  indexes {
+    (textbook_id, code) [unique]
+  }
+}

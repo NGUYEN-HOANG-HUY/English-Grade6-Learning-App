@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "erd-studio-skill",
+            "type": "command",
+            "command": "d=\"$GEMINI_PROJECT_DIR\"; [ -n \"$d\" ] || d=\"$PWD\"; while [ \"$d\" != / ] && [ \"$d\" != . ] && [ ! -f \"$d/.gemini/hooks/erd-studio-enforce-skill.sh\" ]; do d=\"$(dirname \"$d\")\"; done; [ -f \"$d/.gemini/hooks/erd-studio-enforce-skill.sh\" ] && bash \"$d/.gemini/hooks/erd-studio-enforce-skill.sh\" || true",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}
