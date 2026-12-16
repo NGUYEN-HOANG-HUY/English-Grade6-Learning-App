@@ -30,3 +30,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Large dataset archive (310 MB, over GitHub 100 MB limit) - share via Drive
+/G_Luu_Tru/dataset/*.zip

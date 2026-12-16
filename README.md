@@ -309,13 +309,6 @@ English-Grade6-Learning-App/
 ├── F_DEPLOYMENT_AND_OPERATIONS/ Hướng dẫn và runbook
 ├── G_Luu_Tru/              Lưu trữ
 ├── graphify-out/           Đồ thị tài liệu chung
-└── Nhom2_QLDACNTT/         Kho Git nhóm — chỉ trên máy, không thuộc repo này
-    ├── README.md
-    ├── AGENTS.md
-    ├── TaiLieuThanhVienTrongNhom/
-    ├── Nguyễn_Hoàng_Huy_2380612877_v1/
-    └── app/               Bản ứng dụng cổng 4100
-~~~
 
 Trong app, auth.mjs phụ trách phiên; school.mjs phụ trách lớp, quyền và tiến độ;
 learning.mjs/exercises.mjs chấm bài; content.mjs quản lý phiên bản học liệu;
