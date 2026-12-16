@@ -117,6 +117,16 @@ Giữ terminal mở và truy cập [http://127.0.0.1:4100/](http://127.0.0.1:410
 Dùng đúng 127.0.0.1; host localhost và IP mạng LAN hiện bị máy chủ từ chối.
 Không mở index.html trực tiếp để dùng các chức năng cần API.
 
+### Khung frontend React (chưa nối API)
+
+Khung giao diện mới (React + Vite, màu xanh nước biển – trắng, ADR-008) chạy riêng ở cổng 5173,
+dữ liệu tĩnh. Cần Node ≥ 22.22. Hướng dẫn: [C_APPLICATION_SOURCE/frontend/README.md](C_APPLICATION_SOURCE/frontend/README.md).
+
+~~~powershell
+npm.cmd --prefix C_APPLICATION_SOURCE/frontend install
+npm.cmd run frontend:dev
+~~~
+
 ### Tài khoản
 
 Lần đầu máy chủ tạo tài khoản mẫu và mật khẩu ngẫu nhiên trong

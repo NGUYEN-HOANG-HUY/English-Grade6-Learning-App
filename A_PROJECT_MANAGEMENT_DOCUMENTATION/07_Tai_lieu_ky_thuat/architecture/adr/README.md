@@ -18,3 +18,4 @@ ADR ghi lại **một** quyết định kiến trúc quan trọng: bối cảnh,
 | [ADR-005](ADR-005_answer-guard.md) | Answer Guard: chặn đáp án ở tầng hệ thống | Proposed |
 | [ADR-006](ADR-006_leitner-before-hlr.md) | Leitner 5 hộp trong MVP, HLR khi có dữ liệu | Proposed |
 | [ADR-007](ADR-007_separate-ai-systems.md) | Tách AI Tutor và AI Development Assistant | Proposed |
+| [ADR-008](ADR-008_frontend-react-vite-blue-theme.md) | Frontend React + Vite + Tailwind, giao diện xanh nước biển – trắng | Proposed |

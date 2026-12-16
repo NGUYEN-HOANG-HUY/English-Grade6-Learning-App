@@ -25,8 +25,10 @@
 | 2026-12-06 | Bảo vệ tiến độ demo | v0.10 đề xuất | W, AT | Tách kiểm thử sang máy chủ và tệp tạm riêng. Kiểm tra đủ hai học kỳ, thứ tự chương, bài ôn và trạng thái kết thúc trước khi cho phép ghi. | Người dùng duyệt tiếp tục |
 | 2026-12-09 | AI-002 §1 + ARC-000 §7 — nghiên cứu đối thủ AI Dev Assistant | v0.1 → v0.2 | — | So sánh 8 agent lập trình, 6 ý tưởng I1–I6 gắn thành phần `lf-dev`, danh sách không làm theo, TC-DEV-05..07; ghi phương pháp đối chiếu nhiều CLI AI và bằng chứng model 7B local bịa chi tiết (WBS 1.2.1.1, 1.2.2.2) | Người dùng |
 | 2026-12-09 | CR-001 — 4 kỹ năng và video theo lớp (app nhóm, WBS 1.3.2.5) | — → v0.x | CR-001 | Bảng `videos` (hệ thống/lớp, chỉ ẩn-hiện), API thêm/ẩn video, tab Nghe/Nói/Đọc/Viết, ghi âm trên trình duyệt, CSP `frame-src`/`media-src`; 15/15 test đạt | Người dùng (PO) |
+| 2026-12-16 | Khung frontend React (`C_APPLICATION_SOURCE/frontend`, WBS v2 1.2.3.7 / 1.2.3.3) + ADR-008 | — → v0.1 khung | CR-002 | React 19 + Vite 8 + Tailwind 4 + React Router 8, màu xanh nước biển – trắng; 12 trang chính, layout theo vai trò, 404; dữ liệu tĩnh, chưa nối API; typecheck, build, 25/25 test đạt | Người dùng; chờ nhóm duyệt ADR-008 |
 
 ## Danh sách CR
 | Mã | Tiêu đề | Trạng thái | Phiên bản đích |
 |---|---|---|---|
 | [CR-001](CR-001_FOUR_SKILLS_AND_VIDEO.md) | Học theo 4 kỹ năng và video cho từng Unit; phân tập theo sách (Tập 1 = U1–6 + R1–2, Tập 2 = U7–12 + R3–4) | PO duyệt 2026-12-09; đã triển khai MVP — chờ GVHD | v0.x (Sprint 2) |
+| [CR-002](CR-002_FRONTEND_TASK_MAPPING.md) | Đối chiếu mã nhiệm vụ frontend (1.3.3.2, 1.4.1.1) với WBS v2; màu xanh nước biển – trắng; route tiếng Việt | Đề xuất — chờ PM xác nhận | v0.x |

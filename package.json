@@ -8,6 +8,8 @@
     "dev": "node C_APPLICATION_SOURCE/app/server.mjs",
     "test": "npm --prefix C_APPLICATION_SOURCE/app test",
     "test:e2e": "npm --prefix C_APPLICATION_SOURCE/app run test:e2e",
+    "frontend:dev": "npm --prefix C_APPLICATION_SOURCE/frontend run dev",
+    "frontend:test": "npm --prefix C_APPLICATION_SOURCE/frontend test",
     "legacy:start": "npm --prefix C_APPLICATION_SOURCE/backend run legacy:dev",
     "legacy:smoke": "npm --prefix C_APPLICATION_SOURCE/backend run smoke"
   }

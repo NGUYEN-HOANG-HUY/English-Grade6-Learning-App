@@ -21,3 +21,12 @@
 /C_APPLICATION_SOURCE/app/data/
 /C_APPLICATION_SOURCE/app/graphify-out/
 /Nhom2_QLDACNTT/
+
+# Frontend build output and dependencies (never commit)
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
