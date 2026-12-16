@@ -1,7 +1,7 @@
 # LinguaFlow — Tiếng Anh lớp 6
 
 Điểm bắt đầu cho người dùng, thành viên nhóm và phiên AI tiếp quản dự án.
-Cập nhật ngày **07/12/2026**. Các lệnh dưới đây dùng PowerShell trên Windows.
+Cập nhật ngày **16/12/2026**. Các lệnh dưới đây dùng PowerShell trên Windows.
 
 LinguaFlow hướng tới hệ thống học tiếng Anh lớp 6 theo Global Success, ưu tiên
 chạy nội bộ, có học sinh, giáo viên, phụ huynh và quản trị viên.
@@ -14,13 +14,14 @@ AI Tutor hỗ trợ học tập; AI Development Assistant hỗ trợ nhóm phát
 | Kế hoạch | 3 sinh viên, 4 tuần, MVP, ưu tiên miễn phí và chạy cục bộ |
 | Tài liệu baseline | v0.2 Scope Baseline đề xuất; trạng thái phê duyệt xem hồ sơ gốc |
 | Bản nhóm hiện có | app/package.json ghi 0.1.0; chạy ở cổng 4100 |
+| Frontend React | Giao diện dựng lại từ Figma Make, cổng 5173, dữ liệu mẫu, chưa nối API |
 | Skeleton trước đó | 0.4.0-skeleton; chạy ở cổng 4000 |
 | Mức hoàn thiện | Có luồng chạy và kiểm thử; chưa xác nhận nghiệm thu 90% hoặc hoàn thành toàn bộ MVP |
 
 Số phiên bản của bản nhóm và skeleton thuộc hai gói khác nhau, không dùng để suy ra
 gói nào đầy đủ hơn. Theo lựa chọn của người dùng ngày 07/12/2026, chỉ phát triển
-một ứng dụng chung tại C_APPLICATION_SOURCE/app. Cả kho cha và kho nhóm dùng `npm start`
-để mở cùng URL 4100 và cùng database. Skeleton chỉ được giữ để tham khảo qua lệnh legacy.
+một ứng dụng chung tại C_APPLICATION_SOURCE/app. `npm start` ở thư mục gốc
+mở URL 4100 với database của app. Skeleton chỉ được giữ để tham khảo qua lệnh legacy.
 README ghi nhận trạng thái tại thời điểm cập nhật,
 không khẳng định máy chủ đang chạy ở phiên làm việc tiếp theo.
 
@@ -31,6 +32,7 @@ không khẳng định máy chủ đang chạy ở phiên làm việc tiếp the
   - [1. Chọn đúng thư mục và bản ứng dụng](#1-chọn-đúng-thư-mục-và-bản-ứng-dụng)
   - [2. Chạy bản nhóm để dùng thử](#2-chạy-bản-nhóm-để-dùng-thử)
     - [Chuẩn bị](#chuẩn-bị)
+    - [Frontend React theo Figma Make (chưa nối API)](#frontend-react-theo-figma-make-chưa-nối-api)
     - [Tài khoản](#tài-khoản)
     - [Kiểm tra và dừng](#kiểm-tra-và-dừng)
   - [3. Hướng dẫn sử dụng chính](#3-hướng-dẫn-sử-dụng-chính)
@@ -64,6 +66,7 @@ không khẳng định máy chủ đang chạy ở phiên làm việc tiếp the
 | Vị trí tính từ thư mục gốc | Vai trò | Công nghệ thực tế / trạng thái |
 |---|---|---|
 | C_APPLICATION_SOURCE/app | Bản nhóm để trình diễn các luồng hiện tại | Node HTTP, JavaScript, SQLite, cookie phiên, HTML/CSS/JS |
+| C_APPLICATION_SOURCE/frontend | Giao diện React theo prototype Figma Make (4 vai trò, dữ liệu mẫu) | React 19, Vite, Tailwind, lucide-react; chưa nối API |
 | C_APPLICATION_SOURCE/backend | Lệnh start/dev chuyển đến ứng dụng chung; giữ mã skeleton để tham khảo | legacy:dev mới mở bản JSON cũ |
 | C_APPLICATION_SOURCE/ai-service | Dịch vụ gợi ý dùng chung | Python/FastAPI, mock provider |
 | C_APPLICATION_SOURCE/database | Thiết kế và bản nháp database đích | PostgreSQL/Prisma chưa tích hợp vào bản nhóm |
@@ -75,7 +78,7 @@ FastAPI và hướng tích hợp Ollama. Không xem danh sách này là các cô
 đã triển khai đầy đủ. Độ lệch của bản local được ghi tại
 [ADR LOCAL 001](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md).
 
-**Có hai kho Git lồng nhau.** Trước khi sửa, tạo nhánh hoặc chuẩn bị commit, kiểm tra cả hai.
+Chỉ có **một kho Git** (remote `origin` là repo của Huy). Trước khi sửa, tạo nhánh hoặc commit, kiểm tra trạng thái.
 
 ~~~powershell
 Set-Location 'D:\English-Grade6-Learning-App'
@@ -83,9 +86,9 @@ git rev-parse --show-toplevel
 git status --short
 ~~~
 
-Mã ứng dụng nằm trong repo này tại `C_APPLICATION_SOURCE/app`. Thư mục `Nhom2_QLDACNTT`
-(kho Git nhóm) chỉ có trên máy, bị `.gitignore` bỏ qua và không thuộc repo này.
-Giữ nguyên thay đổi chưa commit và trạng thái xóa đã có từ trước.
+Thư mục `Nhom2_QLDACNTT` đã bị xóa ngày 16/12/2026 (chỉ còn tệp tắt `Nhom2_QLDACNTT.lnk`);
+mọi việc làm trong `D:\English-Grade6-Learning-App`. Không push hay mở PR vào repo nhóm.
+Giữ nguyên thay đổi chưa commit đã có từ trước.
 
 ## 2. Chạy bản nhóm để dùng thử
 
@@ -111,21 +114,27 @@ Set-Location 'D:\English-Grade6-Learning-App\C_APPLICATION_SOURCE\app'
 npm.cmd start
 ~~~
 
-Không chạy đồng thời hai lần vì cùng dùng cổng 4100. Kho cha cần có thư mục con
-và mã app trên máy; khi chỉ clone riêng kho cha, phải chuẩn bị kho nhóm tại đúng vị trí.
+Không chạy đồng thời hai lần vì cùng dùng cổng 4100.
 Giữ terminal mở và truy cập [http://127.0.0.1:4100/](http://127.0.0.1:4100/).
 Dùng đúng 127.0.0.1; host localhost và IP mạng LAN hiện bị máy chủ từ chối.
 Không mở index.html trực tiếp để dùng các chức năng cần API.
 
-### Khung frontend React (chưa nối API)
+### Frontend React theo Figma Make (chưa nối API)
 
-Khung giao diện mới (React + Vite, màu xanh nước biển – trắng, ADR-008) chạy riêng ở cổng 5173,
-dữ liệu tĩnh. Cần Node ≥ 22.22. Hướng dẫn: [C_APPLICATION_SOURCE/frontend/README.md](C_APPLICATION_SOURCE/frontend/README.md).
+Giao diện dựng lại từ prototype Figma Make "English 6 – Learn & Grow" (xanh `#2563eb` – trắng),
+chạy riêng ở cổng 5173. Mã gốc Figma lấy từ sourcemap bản xem trước, lưu tại
+`G_Luu_Tru/figma-make-export/`. Dữ liệu mẫu lưu trong `localStorage`, chưa gọi API của app 4100.
+Trang Đăng nhập có nút "Dùng tài khoản mẫu" (học sinh) và lối vào trang Giáo viên, Phụ huynh, Quản trị.
+Cần Node ≥ 22.22. Hướng dẫn: [C_APPLICATION_SOURCE/frontend/README.md](C_APPLICATION_SOURCE/frontend/README.md);
+link và kết quả bấm thử Figma: [UIUX_Figma.md](G_Luu_Tru/docs/BT03_PhanTich_ThietKe/BT03_PhanTich_ThietKe/UIUX_Figma.md).
 
 ~~~powershell
 npm.cmd --prefix C_APPLICATION_SOURCE/frontend install
 npm.cmd run frontend:dev
+npm.cmd --prefix C_APPLICATION_SOURCE/frontend test
 ~~~
+
+Vite chỉ cho một dev server trên mỗi thư mục; nếu 5173 đang bận, thêm `-- --port 5174 --bypass-lock`.
 
 ### Tài khoản
 
@@ -283,7 +292,15 @@ không thay thế tests của bản nhóm.
 | Unit/API/storage/security/content/glossary/account | 12/12 đạt | Chỉ phạm vi tests hiện có |
 | Chrome E2E rộng 390 px | Bốn vai trò, nhật ký, quiz, mở khóa, nhập/phát hành đạt | Không thay UAT với người thật |
 | 20 phiên riêng biệt | GET p95 380,1 ms; 20 lần lưu nhật ký đọc lại đúng | Một đợt local, không tính đăng nhập/tải dài hạn |
-| Graphify mã bản nhóm | 117 nút, 269 liên kết | Graph có thể cũ sau các lần sửa tiếp |
+| Graphify mã bản nhóm | 117 nút, 269 liên kết (16/12: 173 nút, 353 liên kết) | Graph có thể cũ sau các lần sửa tiếp |
+
+Ngày 16/12/2026 (frontend React, PR #3 đã merge vào `main` tại `24cd4ac`):
+
+| Kiểm tra | Kết quả | Giới hạn |
+|---|---|---|
+| `npm run typecheck`, `npm test`, `npm run build` (frontend) | Đạt; 12/12 test | Mã Figma là JS, không kiểm tra kiểu |
+| Bấm thử 13 trang học sinh so với Figma Make | Cùng tiêu đề và nội dung, không ảnh lỗi, console sạch, 375 px không cuộn ngang | Chưa làm trọn một bài đến khi nộp, chưa thử đổi mật khẩu, bộ lọc Lịch sử |
+| `npm test` (app 4100) | 20/20 đạt | Chạy trước khi dựng lại frontend |
 
 Không coi kết quả cũ là kết quả chạy trong phiên hiện tại.
 Chi tiết tại [STATUS](C_APPLICATION_SOURCE/app/STATUS.md).
@@ -307,12 +324,16 @@ English-Grade6-Learning-App/
 ├── D_EDUCATIONAL_CONTENT/ Cấu trúc học liệu và nguồn
 ├── E_TESTING_QUALITY_ASSURANCE/  Test plan, test cases, UAT
 ├── F_DEPLOYMENT_AND_OPERATIONS/ Hướng dẫn và runbook
-├── G_Luu_Tru/              Lưu trữ
-├── graphify-out/           Đồ thị tài liệu chung
+├── G_Luu_Tru/              Lưu trữ: docs/ (BT01–BT03, UIUX_Figma.md), dataset/, figma-make-export/
+├── graphify-out/           Đồ thị tài liệu chung (.deps chứa networkx cho graphify)
+~~~
 
 Trong app, auth.mjs phụ trách phiên; school.mjs phụ trách lớp, quyền và tiến độ;
 learning.mjs/exercises.mjs chấm bài; content.mjs quản lý phiên bản học liệu;
 server.mjs nối API; public chứa giao diện. Mỗi module có các tests liên quan.
+Trong frontend, App.jsx giữ router; mỗi màn hình là một tệp `.jsx` phẳng trong `src/`
+(dashboard, curriculum, learn, review, library, progress-page, role-pages);
+`exercise-engine.js` là bộ chấm mẫu chỉ để hiển thị (ADR-003).
 
 Các tài liệu nên đọc theo nhu cầu gồm
 [hồ sơ quản lý](A_PROJECT_MANAGEMENT_DOCUMENTATION/README.md),
@@ -323,19 +344,19 @@ Các tài liệu nên đọc theo nhu cầu gồm
 [ADR](A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/architecture/adr/README.md)
 và [Change Log](A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/project/CHANGE_LOG.md).
 
-Tài liệu nghiệp vụ thành viên nằm trong
-`Nhom2_QLDACNTT/TaiLieuThanhVienTrongNhom` (chỉ có trên máy).
-Giữ nguồn gốc, ghi nhận khác biệt với baseline. Không tự sửa tài liệu thành viên cho khớp mã.
+Tài liệu BT của nhóm nằm trong `G_Luu_Tru/docs/`. Giữ nguồn gốc, ghi nhận khác biệt với baseline.
+Không tự sửa tài liệu thành viên cho khớp mã.
 
 ## 7. Bàn giao cho phiên AI khác
 
 ### Thứ tự đọc tối thiểu
 
 1. Yêu cầu mới nhất của người dùng và README này.
-2. [AGENTS gốc](AGENTS.md), `Nhom2_QLDACNTT/AGENTS.md` nếu làm trong kho nhóm trên máy.
+2. [AGENTS gốc](AGENTS.md) và [CLAUDE.md](CLAUDE.md) (quy trình INSPECT → PLAN → chờ duyệt → IMPLEMENT → VERIFY).
 3. [Hồ sơ quản lý](A_PROJECT_MANAGEMENT_DOCUMENTATION/README.md), VER-001 và WBS liên quan.
 4. [hướng dẫn app](C_APPLICATION_SOURCE/app/README.md), [STATUS](C_APPLICATION_SOURCE/app/STATUS.md)
-   và [ADR local](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md).
+   và [ADR local](C_APPLICATION_SOURCE/app/ADR-LOCAL-001.md); nếu làm giao diện, đọc
+   [frontend README](C_APPLICATION_SOURCE/frontend/README.md) và UIUX_Figma.md.
 5. Truy vấn Graphify, sau đó đọc module và test thực tế liên quan.
    Skill dự án cục bộ ở [.agents/skills/linguaflow-project/SKILL.md](.agents/skills/linguaflow-project/SKILL.md).
 
@@ -344,8 +365,8 @@ thư mục tài liệu hoặc dataset vào một lần. Tránh suy luận rằng
 
 ### Khôi phục trạng thái trước khi sửa
 
-- Kiểm tra cwd, Git status của cả kho cha và kho nhóm.
-- Xác định yêu cầu đang nhắm bản 4100, skeleton 4000 hay tài liệu.
+- Kiểm tra cwd, nhánh hiện tại và `git status`; `main` mới nhất là `24cd4ac` (16/12/2026).
+- Xác định yêu cầu đang nhắm app 4100, frontend 5173, skeleton 4000 hay tài liệu.
 - Đọc package.json và script trước khi chọn lệnh kiểm chứng.
 - Kiểm tra endpoint health với timeout nếu cần trạng thái runtime.
   PID được ghi ở chat cũ có thể đã đổi; không dừng tiến trình chỉ dựa vào PID cũ.
@@ -358,11 +379,15 @@ thư mục tài liệu hoặc dataset vào một lần. Tránh suy luận rằng
 
 ### Những điều phiên tiếp theo cần biết
 
-- Chỉ phát triển mã ứng dụng tại C_APPLICATION_SOURCE/app. Kho cha, kho nhóm và lệnh
-  start/dev ở C_APPLICATION_SOURCE/backend đều trỏ đến mã này, cổng 4100, cùng SQLite.
-  Không tạo bản sao hoặc tách thêm kho dữ liệu. Skeleton 4000 chỉ mở qua lệnh legacy.
-- Hai kho đang có thay đổi chưa commit và các đường dẫn bị xóa từ trước.
+- Logic và dữ liệu chạy thật ở C_APPLICATION_SOURCE/app (cổng 4100, SQLite); lệnh start/dev
+  ở backend cũng trỏ đến mã này. Skeleton 4000 chỉ mở qua lệnh legacy.
+- Giao diện mới ở C_APPLICATION_SOURCE/frontend (cổng 5173) theo Figma Make, chưa nối API.
+  Bước tiếp theo hợp lý: proxy `/api` tới 4100 (đổi cả Host và Origin), thay dữ liệu mẫu
+  và bộ chấm mẫu bằng API; trang Giáo viên/Phụ huynh/Quản trị chưa kiểm tra đăng nhập.
+- Trên máy còn thay đổi chưa commit có từ trước (README.md, tệp .pyc của ai-service) và tệp
+  chưa theo dõi (báo cáo UAT, thư mục thừa `C_APPLICATION_SOURCE/app/C_APPLICATION_SOURCE/`).
   Không dùng reset/clean/restore để làm sạch hiện trạng.
+- Tệp zip dataset 310 MB bị `.gitignore` bỏ qua (vượt giới hạn GitHub); các tệp .wav (~493 MB) đã trong `main`.
 - PostgreSQL, JWT, React và LLMProvider là mục tiêu kiến trúc chưa được đáp ứng đầy đủ
   trong app. Quyết định local không tự chuyển thành phê duyệt kiến trúc production.
 - Điểm chính do backend tính. Hoàn thành chương cần 3/3, hai học kỳ độc lập.
@@ -377,14 +402,14 @@ thư mục tài liệu hoặc dataset vào một lần. Tránh suy luận rằng
 
 ~~~text
 Tiếp tục dự án LinguaFlow tại D:\English-Grade6-Learning-App.
-Đọc README.md, AGENTS.md và hướng dẫn trong Nhom2_QLDACNTT trước khi thao tác.
-Kiểm tra cả hai kho Git, giữ nguyên dữ liệu và thay đổi chưa commit.
+Đọc README.md, AGENTS.md và CLAUDE.md trước khi thao tác. Thư mục Nhom2_QLDACNTT đã bị xóa.
+Kiểm tra git status, giữ nguyên dữ liệu và thay đổi chưa commit.
 
-Một ứng dụng chung ở C_APPLICATION_SOURCE/app, cổng 4100, Node/SQLite.
-Chạy npm start từ kho cha hoặc kho con đều mở ứng dụng này.
+App chạy thật ở C_APPLICATION_SOURCE/app, cổng 4100, Node/SQLite (npm start ở thư mục gốc).
+Frontend React theo Figma Make ở C_APPLICATION_SOURCE/frontend, cổng 5173, chưa nối API.
 Skeleton 4000 là bản tham khảo qua lệnh legacy. AI mẫu vẫn ở cổng 8000.
 Đọc STATUS.md và ADR-LOCAL-001.md trong app để biết bằng chứng và giới hạn.
-Truy vấn Graphify nếu khả dụng, rồi mở mã nguồn/test liên quan.
+Truy vấn Graphify (README mục 8: đồ thị app và frontend), rồi mở mã nguồn/test liên quan.
 
 Đối chiếu nhiệm vụ tôi giao trong phiên này với WBS và tái sử dụng code có sẵn.
 Làm từng phần nhỏ trong quyền đã cấp, chạy kiểm thử phù hợp, sửa lỗi và cập nhật tài liệu.
@@ -407,18 +432,25 @@ Set-Location 'D:\English-Grade6-Learning-App'
 $env:PYTHONPATH = (Resolve-Path 'graphify-out\.deps').Path
 $env:PYTHONUTF8 = '1'
 graphify query school_school --graph C_APPLICATION_SOURCE/app/graphify-out/graph.json --budget 600
+graphify query gradeExercise --graph C_APPLICATION_SOURCE/frontend/graphify-out/graph.json --budget 600
 ~~~
 
-Đồ thị chung ở [graphify-out/graph.json](graphify-out/graph.json).
-Đồ thị riêng của app ở
-[C_APPLICATION_SOURCE/app/graphify-out/graph.html](C_APPLICATION_SOURCE/app/graphify-out/graph.html).
+| Đồ thị | Nội dung | Trạng thái 16/12/2026 |
+|---|---|---|
+| [graphify-out/graph.json](graphify-out/graph.json) | Tài liệu dự án (yêu cầu, kiến trúc, WBS) | Dựng 06/12/2026, có trong Git; cập nhật cần /graphify --update (dùng LLM) |
+| `C_APPLICATION_SOURCE/app/graphify-out/` | Mã app 4100 | 173 nút, 353 liên kết; chỉ có trên máy (`.gitignore`) |
+| `C_APPLICATION_SOURCE/frontend/graphify-out/` | Mã frontend React (không gồm node_modules) | 458 nút, 1742 liên kết; chỉ có trên máy (`.gitignore`) |
 
-Sau nhóm thay đổi mã trong app, cập nhật giới hạn tại thư mục đó.
+Đồ thị mã không có trong Git: máy mới hoặc sau khi sửa mã thì dựng lại (không cần LLM).
 
 ~~~powershell
 Set-Location 'D:\English-Grade6-Learning-App\C_APPLICATION_SOURCE\app'
 graphify update .
+Set-Location 'D:\English-Grade6-Learning-App\C_APPLICATION_SOURCE\frontend'
+graphify update .
 ~~~
+
+Một tên trùng nhiều nút thì `query` báo "Ambiguous" và liệt kê id; dùng lại với id đầy đủ (ví dụ `school_school`).
 
 Các lệnh trên cần Graphify và .deps đã cài. Nếu thiếu, đọc skill Graphify đã cài và
 `graphify --help` trước khi dùng hoặc chuẩn bị môi trường. Không bịa tham số.
@@ -488,6 +520,10 @@ không còn lỗi chặn và ≥90% người thử hoàn thành luồng học–
 AI không được tự tạo kết quả UAT, phê duyệt giáo viên hoặc tỷ lệ hoàn thành.
 
 ## Nhật ký README
+
+Ngày 16/12/2026, cập nhật cho phiên AI tiếp theo: bỏ hướng dẫn kho Nhom2_QLDACNTT (đã xóa),
+thêm frontend React theo Figma Make, kết quả kiểm thử, trạng thái `main` sau PR #3,
+sửa khối cây thư mục chưa đóng, khôi phục mục lục phần 7 và lệnh dựng đồ thị graphify cho app và frontend.
 
 Ngày 07/12/2026, cập nhật hướng dẫn gốc và bàn giao AI, phân biệt bản nhóm/skeleton,
 bổ sung lệnh chạy, dữ liệu, test, Graphify và phần chưa đạt. Giữ thông tin nhóm và liên kết
