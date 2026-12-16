@@ -33,3 +33,5 @@ coverage/
 
 # Large dataset archive (310 MB, over GitHub 100 MB limit) - share via Drive
 /G_Luu_Tru/dataset/*.zip
+
+/C_APPLICATION_SOURCE/frontend/graphify-out/
