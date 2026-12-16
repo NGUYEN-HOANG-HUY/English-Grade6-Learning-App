@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "linguaflow-local": "file:../.."
+  }
+}

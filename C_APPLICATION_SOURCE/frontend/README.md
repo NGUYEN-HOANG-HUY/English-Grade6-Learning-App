@@ -3,7 +3,8 @@
 Khung giao diện LinguaFlow cho WBS v2 **1.2.3.7 Khởi tạo dự án** (nhiệm vụ 1.3.3.2 "Chuẩn bị Frontend website" của TV3, xem [CR-002](../../A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/project/CR-002_FRONTEND_TASK_MAPPING.md)).
 Giao diện được dựng lại từ prototype Figma Make "English 6 – Learn & Grow" (link trong [UIUX_Figma.md](../../G_Luu_Tru/docs/BT03_PhanTich_ThietKe/BT03_PhanTich_ThietKe/UIUX_Figma.md)): mã nguồn gốc lấy từ sourcemap của bản xem trước, lưu ở `G_Luu_Tru/figma-make-export/`; ảnh và âm thanh mẫu ở `public/`.
 **Đã nối API (giai đoạn 1):** đăng nhập, đăng xuất, đổi mật khẩu và 3 trang Giáo viên, Phụ huynh, Quản trị gọi API của `../app` (cổng 4100) qua proxy `/api`.
-**Chưa nối:** phần học của học sinh vẫn dùng học liệu mẫu trong `localStorage` và bộ chấm mẫu (xem Quy tắc 2), vì học liệu Figma khác học liệu của app; cần CR riêng để chọn nguồn học liệu.
+**Giai đoạn 2 (hướng A: học liệu của app), bước 2.1:** học sinh đăng nhập bằng tài khoản trường thấy Trang chủ (`/hoc`) và Chương trình (`/chuong-trinh`) lấy từ `/api/state`: 16 Unit chia theo học kỳ, trạng thái Hoàn thành/Đã mở/Đã khóa theo quy tắc của server (làm đúng 3/3 ở các Unit trước trong học kỳ), Unit giáo viên đã giao. Trang Unit mới báo mở/khóa; bài học và bài kiểm tra là bước 2.2.
+**Chưa nối:** tài khoản mẫu vẫn dùng học liệu Figma trong `localStorage` và bộ chấm mẫu (Quy tắc 2). Với tài khoản trường, Tiến độ, Lịch sử, Từ vựng vẫn là trang Figma rỗng cho tới bước 2.3–2.4.
 
 ## Technology Stack
 
@@ -59,6 +60,7 @@ frontend/
     ├── api.js               # Gọi API app 4100 qua /api, bản đồ vai trò → trang
     ├── session.jsx, store.jsx, demo-auth.js # Phiên học sinh (máy chủ hoặc tài khoản mẫu), dữ liệu học (localStorage)
     ├── role-pages.jsx       # Giáo viên, Phụ huynh, Quản trị đọc /api/state (thêm ngoài Figma)
+    ├── school.jsx           # Trang chủ, Chương trình, Unit của học sinh tài khoản trường, đọc /api/state
     └── App.test.tsx         # Test route, vai trò, h1, bộ chấm mẫu
 ```
 

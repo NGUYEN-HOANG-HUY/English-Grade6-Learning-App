@@ -74,7 +74,7 @@ const states: Record<string, object> = {
   admin: { user: { id: 'admin', role: 'admin', name: 'Quản trị' }, linked: true,
     users: [{ id: 'admin', name: 'Quản trị', role: 'admin', active: true }, { id: 'student', name: 'Minh', role: 'student', active: true }],
     audit: [{ actor: 'admin', action: 'Đăng nhập', at: '2026-12-16 10:00:00' }] },
-  student: { user: { id: 'student', role: 'student', name: 'Minh' } },
+  student: { user: { id: 'student', role: 'student', name: 'Minh' }, units, completed: [], assignments: [{ unitId: 2 }], history: [] },
 }
 const signedIn = (role: string): Route => () => [200, states[role]]
 const signedOut: Route = () => [401, { error: 'Vui lòng đăng nhập lại.' }]
@@ -162,6 +162,49 @@ describe('role pages read /api/state', () => {
     fireEvent.change(await screen.findByLabelText('Chọn Unit'), { target: { value: '2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Giao Unit' }))
     await vi.waitFor(() => expect(calls).toContainEqual(['/api/assign', { unitId: 2 }]))
+  })
+})
+
+// A student signed in on the app server: the session is the cookie, localStorage only names the account.
+const serverStudent = () => localStorage.setItem('english6-demo-session-v1', JSON.stringify({ id: 'student', username: 'student', name: 'Minh', server: true }))
+const studentState = (completed: number[]): Route => () => [200, { ...states.student, completed }]
+
+describe('student pages read /api/state', () => {
+  it('home shows progress by term, the next unit and the assigned unit', async () => {
+    serverStudent()
+    server({ '/api/state': studentState([1]) })
+    await renderAt('/hoc')
+    expect(await h1('Chào Minh!')).toBeTruthy()
+    expect(screen.getByText('Em đã hoàn thành 1/3 Unit.')).toBeTruthy()
+    expect(screen.getByRole('progressbar', { name: 'Tiến độ học kỳ 1' }).getAttribute('aria-valuenow')).toBe('50')
+    expect(screen.getAllByRole('link', { name: 'Vào học Unit 2: My House' })).toHaveLength(2)
+    expect(screen.getAllByText('Giáo viên đã giao').length).toBeGreaterThan(0)
+  })
+
+  it('the catalog locks a unit until earlier units of its term are done', async () => {
+    serverStudent()
+    server({ '/api/state': studentState([]) })
+    await renderAt('/chuong-trinh')
+    expect(await h1('Chương trình học')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Vào học Unit 1: My New School' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Unit 2/ })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Vào học Unit 9: Cities' })).toBeTruthy()
+  })
+
+  it('a locked unit page says so', async () => {
+    serverStudent()
+    server({ '/api/state': studentState([]) })
+    await renderAt('/chuong-trinh/2')
+    expect(await h1('Unit 2: My House')).toBeTruthy()
+    expect(screen.getByText(/Unit này đang khóa/)).toBeTruthy()
+  })
+
+  it('an ended server session goes back to sign-in', async () => {
+    serverStudent()
+    server({ '/api/state': signedOut, '/api/logout': () => [200, { ok: true }] })
+    await renderAt('/hoc')
+    expect(await h1('Đăng nhập')).toBeTruthy()
+    expect(localStorage.getItem('english6-demo-session-v1')).toBeNull()
   })
 })
 

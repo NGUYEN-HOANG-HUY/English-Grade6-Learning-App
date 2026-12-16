@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Người phụ trách | TV3 Nguyễn Hoàng Huy (UI/UX-QA) — WBS 1.3.4 Hệ thống thiết kế, 1.3.5 Prototype Figma |
-| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5; link mới và bấm thử lại lúc 22:20; frontend React nối API, mục 5.3) |
+| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5; link mới và bấm thử lại lúc 22:20; frontend React nối API, mục 5.3; mục 3–4 theo frontend React) |
 | Nguồn | UX-001 Design System, UX-002 Wireframes, prototype HTML, ứng dụng thật tại `C_APPLICATION_SOURCE/app`, Figma Make "Ứng dụng học tiếng Anh" |
 | Trạng thái | Dự thảo. Đã có link Figma Make và kết quả bấm thử (mục 5); còn lỗi cần sửa trên Figma Make. |
 
@@ -35,7 +35,44 @@
 
 ## 3. Sitemap & User Flow
 
-### 3.1 Sitemap — theo ứng dụng thật (đã kiểm tra 09/12/2026)
+Từ 16/12/2026 có hai giao diện: **frontend React** ở `C_APPLICATION_SOURCE/frontend` (dựng lại từ Figma Make, cổng 5173) và **giao diện HTML cũ** của app ở `C_APPLICATION_SOURCE/app/public` (cổng 4100). Mục 3.1–3.2 và 4.2 mô tả frontend React; giao diện cũ giữ ở 3.3 và 4.4 để đối chiếu.
+
+### 3.1 Sitemap — frontend React (kiểm tra 16/12/2026)
+
+```mermaid
+flowchart LR
+    G[Giới thiệu /] --> L[Đăng nhập /dang-nhap]
+    G --> R[Đăng ký /dang-ky<br/>chỉ báo tài khoản do trường cấp]
+    L -->|tài khoản máy chủ, theo vai trò| HS[Học sinh: Trang chủ /hoc]
+    L -->|Dùng tài khoản mẫu| HS
+    L --> GV[Giáo viên /giao-vien]
+    L --> PH[Phụ huynh /phu-huynh]
+    L --> AD[Quản trị /quan-tri]
+    HS --> CT[Chương trình /chuong-trinh<br/>Tập 1 · Tập 2 · Review]
+    CT --> U[Unit /chuong-trinh/:unitId] --> B[Bài học /chuong-trinh/:unitId/:lessonId<br/>hoạt động: học, nghe đọc, làm bài]
+    CT --> RV[Review /chuong-trinh/on-tap/:reviewId]
+    HS --> TD[Tiến độ /tien-do]
+    HS --> LS[Lịch sử /lich-su] --> KQ[Kết quả /lich-su/:attemptId]
+    HS --> TV[Từ vựng /tu-vung]
+    HS --> TK[Tài khoản /tai-khoan: hồ sơ, đổi mật khẩu]
+    GV --> GB[Tiến độ học sinh · Giao Unit]
+    AD --> ND[Khóa/mở tài khoản · Liên kết phụ huynh–học sinh · Nhật ký]
+```
+
+Trang học sinh hiện vẫn dùng học liệu mẫu của Figma (12 Unit, 6 Unit có nội dung). Giai đoạn 2 (hướng A) sẽ thay bằng 16 Unit và bài kiểm tra do server chấm.
+
+### 3.2 User Flow chính — frontend React
+
+| Mã | Luồng | Các bước | Kiểm chứng |
+|---|---|---|---|
+| UF-01 | Học sinh học một bài (tài khoản mẫu) | Đăng nhập → Dùng tài khoản mẫu → Trang chủ → Tiếp tục học hoặc Chương trình → Unit đang mở → Bài học → làm từng hoạt động → Nộp bài → Kết quả → Unit kế mở khi xong hoạt động bắt buộc | `App.test.tsx`, bấm thử 16/12 |
+| UF-02 | Đăng nhập tài khoản trường | Đăng nhập → máy chủ kiểm tra → chuyển tới trang theo vai trò; sai mật khẩu thì báo lỗi của máy chủ; máy chủ tắt thì báo "cổng 4100" | `App.test.tsx`, bấm thử với app tạm |
+| UF-03 | Giáo viên giao Unit | Đăng nhập → Lớp học của tôi → Chọn Unit → Giao Unit → danh sách "Đã giao" cập nhật | `App.test.tsx`, bấm thử với app tạm |
+| UF-04 | Phụ huynh xem tiến độ | Đăng nhập → Tiến độ của con theo học kỳ; khi liên kết bị thu hồi chỉ thấy thông báo | `App.test.tsx`, bấm thử với app tạm |
+| UF-05 | Quản trị tài khoản | Đăng nhập → Khóa/Mở tài khoản, Thu hồi/Xác minh liên kết → Nhật ký ghi lại thao tác | `App.test.tsx`, bấm thử với app tạm |
+| UF-06 | Đổi mật khẩu | Tài khoản → Đổi mật khẩu (tài khoản trường 12–128 ký tự) → đăng nhập lại | Chưa bấm thử |
+
+### 3.3 Giao diện HTML cũ của app 4100 (kiểm tra 09/12/2026)
 
 ```mermaid
 flowchart LR
@@ -56,7 +93,7 @@ flowchart LR
 
 Trong UX-002 có thiết kế nhưng app **chưa** làm: Ôn tập hôm nay (Leitner), Heatmap giáo viên, Phiên bản học liệu dạng bảng A/B (clone).
 
-### 3.2 User Flow chính
+Trong UX-002 có thiết kế nhưng app **chưa** làm: Ôn tập hôm nay (Leitner), Heatmap giáo viên, Phiên bản học liệu dạng bảng A/B (clone).
 
 | Mã | Luồng | Các bước (theo app thật) | Kiểm chứng |
 |---|---|---|---|
@@ -73,7 +110,35 @@ Trong UX-002 có thiết kế nhưng app **chưa** làm: Ôn tập hôm nay (Lei
 
 Xem `A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/design/UX-002_WIREFRAMES.md`: Trang chủ học sinh dạng bản đồ Unit, Heatmap giáo viên, Admin phiên bản học liệu, Quiz, Kết quả, AI Tutor panel, Dashboard phụ huynh.
 
-### 4.2 Giao diện thật (ảnh chụp ứng dụng, màn 390 px, dữ liệu demo)
+### 4.2 Giao diện frontend React theo Figma Make (ảnh chụp 16/12/2026, màn 390 px)
+
+| Màn hình | Ảnh |
+|---|---|
+| Đăng nhập | ![](screens/fe-01_dang_nhap.png) |
+| Đăng ký | ![](screens/fe-02_dang_ky.png) |
+| Trang chủ học sinh | ![](screens/fe-03_hoc_sinh_trang_chu.png) |
+| Chương trình | ![](screens/fe-04_chuong_trinh.png) |
+| Unit 4 | ![](screens/fe-05_unit.png) |
+| Bài học: Luyện tập trắc nghiệm | ![](screens/fe-06_bai_hoc.png) |
+| Tiến độ | ![](screens/fe-07_tien_do.png) |
+| Lịch sử làm bài | ![](screens/fe-08_lich_su.png) |
+| Giáo viên | ![](screens/fe-09_giao_vien.png) |
+| Phụ huynh | ![](screens/fe-10_phu_huynh.png) |
+| Quản trị viên | ![](screens/fe-11_quan_tri.png) |
+
+Ảnh chụp tự động bằng Playwright và Chrome (cả trang, 390 × 844). Trang học sinh dùng "Dùng tài khoản mẫu". Ba trang vai trò dùng một app tạm có database trong bộ nhớ (tài khoản sinh ngẫu nhiên, không dùng `app/data`): giáo viên đã giao Unit 1, học sinh nộp Unit 1 một lần.
+
+### 4.3 Nhận xét khi review frontend React
+
+| # | Quan sát | Đề xuất |
+|---|---|---|
+| 1 | Trang Phụ huynh có khoảng trống lớn giữa tiêu đề, tên con và các thanh tiến độ | Bỏ giãn dọc của lưới `role-main`/`role-table` (căn nội dung lên trên) |
+| 2 | Ở 390 px, tên người dùng ("Phụ huynh Minh", "Quản trị viên") xuống 2 dòng, sát logo | Ẩn tên ở màn hẹp hoặc chuyển vào menu |
+| 3 | Bảng Tài khoản và Nhật ký của Quản trị ngắt nhiều dòng ("Đang hoạt động" thành 3 dòng) | Dạng thẻ cho màn hẹp, hoặc cho bảng cuộn ngang |
+| 4 | Trang Lịch sử rất dài (6.234 px) và Tiến độ 3.677 px ở 390 px | Phân trang hoặc thu gọn theo Unit |
+| 5 | Nút, ô nhập ≥ 44 px, chữ ≥ 14 px, tiêu đề trang có `h1` (F-16 một phần, F-17, F-18 đạt trên frontend) | Giữ; còn chữ thân 14 px chưa đạt 16 px theo UX-001 |
+
+### 4.4 Giao diện HTML cũ của app 4100 (ảnh chụp 09/12/2026, màn 390 px, dữ liệu demo)
 
 | Màn hình | Ảnh |
 |---|---|
@@ -87,7 +152,9 @@ Xem `A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/design/UX-002_WIREF
 
 Ảnh được chụp tự động bằng Chrome headless từ app thật, với tài khoản demo và video minh họa. Khung video có nền đen vì trình duyệt kiểm thử không tải nội dung YouTube.
 
-### 4.3 Nhận xét khi review giao diện thật
+Ảnh được chụp tự động bằng Chrome headless từ app thật, với tài khoản demo và video minh họa. Khung video có nền đen vì trình duyệt kiểm thử không tải nội dung YouTube.
+
+Nhận xét khi review giao diện cũ:
 
 | # | Quan sát | Đề xuất |
 |---|---|---|
@@ -146,6 +213,7 @@ Dán lần lượt vào ô chat của Figma Make (cần đăng nhập tài kho�
   - Trang Giáo viên, Phụ huynh, Quản trị dùng dữ liệu thật: giáo viên giao Unit; phụ huynh chỉ thấy con khi liên kết còn hiệu lực; quản trị khóa/mở tài khoản, xác minh/thu hồi liên kết, xem nhật ký.
   - Đổi mật khẩu với tài khoản thật cần 12–128 ký tự (Figma: 6 ký tự).
   - Đã bấm thử trên trình duyệt với app tạm (database trong bộ nhớ): đăng nhập 4 vai trò, giao Unit, thu hồi liên kết, đăng xuất đều đạt. Phần học của học sinh vẫn dùng học liệu mẫu của Figma.
+- 16/12/2026 (kiểm tra lại link ở mục 1 sau khi frontend nối API): mã nguồn của bản xem trước (lấy từ sourcemap) giống hệt bản đã xuất ở `G_Luu_Tru/figma-make-export/` (40/40 tệp trùng mã băm). Figma Make chưa có thay đổi tương ứng với frontend: chưa có trang Giáo viên, Phụ huynh, Quản trị; trang Đăng nhập vẫn là tài khoản dùng thử `demo`; trang Đăng ký vẫn có biểu mẫu. Trang Đăng nhập vẫn còn chữ 10–13 px và điều khiển dưới 44 px (link menu 20 px, nút "Dùng tài khoản mẫu" 37 px), nên F-16, F-17, F-20 vẫn chưa đạt trên Figma Make.
 - Sửa F-16 → F-20 trên Figma Make bằng các prompt ở 5.2, rồi bấm thử lại.
 - Màu chính: frontend React đã theo Figma Make (`#2563eb`); ADR-008 vẫn ghi `#1d4ed8`, cần cập nhật ADR.
 - Connector Figma của tài khoản TV3 (gói Starter, ghế View) chưa đọc được file Make qua API; muốn lấy mã/thiết kế tự động cần chia sẻ file cho tài khoản này.
