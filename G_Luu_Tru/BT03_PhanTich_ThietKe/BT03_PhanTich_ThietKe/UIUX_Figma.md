@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Người phụ trách | TV3 Nguyễn Hoàng Huy (UI/UX-QA) — WBS 1.3.4 Hệ thống thiết kế, 1.3.5 Prototype Figma |
-| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5) |
+| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5; link mới và bấm thử lại lúc 22:20) |
 | Nguồn | UX-001 Design System, UX-002 Wireframes, prototype HTML, ứng dụng thật tại `C_APPLICATION_SOURCE/app`, Figma Make "Ứng dụng học tiếng Anh" |
 | Trạng thái | Dự thảo. Đã có link Figma Make và kết quả bấm thử (mục 5); còn lỗi cần sửa trên Figma Make. |
 
@@ -11,7 +11,7 @@
 
 | Hạng mục | Giá trị |
 |---|---|
-| Link Figma Make (prototype bấm được, chính) | [Ứng dụng học tiếng Anh – Figma Make](https://www.figma.com/make/VPipcBwecpAWj7KtINZnMQ/%E1%BB%A8ng-d%E1%BB%A5ng-h%E1%BB%8Dc-ti%E1%BA%BFng-Anh) — xem được không cần đăng nhập; sửa cần đăng nhập tài khoản chủ file |
+| Link Figma Make (prototype bấm được, chính) | [Ứng dụng học tiếng Anh – Figma Make](https://www.figma.com/make/VPipcBwecpAWj7KtINZnMQ/%E1%BB%A8ng-d%E1%BB%A5ng-h%E1%BB%8Dc-ti%E1%BA%BFng-Anh?t=xxlacMPDrHvDkPm0-20&fullscreen=1&preview-route=%2Fdang-ky) — mở thẳng màn Đăng ký `/dang-ky`; xem được không cần đăng nhập; sửa cần đăng nhập tài khoản chủ file |
 | Link Figma Design (phụ) | [EngKid6 – UI/UX (Nhóm 02 QLDA CNTT)](https://www.figma.com/design/Y0XLDgye2U6tkhhIbFC51d/EngKid6-%E2%80%93-UI-UX--Nh%C3%B3m-02-QLDA-CNTT-?node-id=2-2&p=f&t=DDy5idUpY6TrZ7W9-0) |
 | WBS v2 | 1.2.3.6 Thiết kế UI/UX (ScheduleID Q) — nhiệm vụ giao ghi mã 1.4.1.1, xem CR-002 |
 | Thay thế hiện có | Prototype HTML: `A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/design/prototype/index.html` (mở bằng trình duyệt). Ứng dụng chạy thật: `npm start` tại gốc repo, mở http://127.0.0.1:4100/ |
@@ -102,6 +102,8 @@ Prototype "English 6 – Learn & Grow" trên Figma Make, chủ đạo xanh nư�
 
 Cách kiểm tra: mở bản xem trước, bấm thử từng nút và luồng ở màn rộng và 375 px; một script mở 81 đường dẫn nội bộ (mọi trang chính, Unit 1–4 đủ hoạt động, Unit/Review bị khóa, Tập 2, đường dẫn sai) để tìm trang lỗi; đo cỡ chữ, chiều cao nút, tương phản. Console trình duyệt không có lỗi.
 
+Bấm thử lại 16/12/2026 (22:20) với link mới, sau khi prototype được cập nhật (thêm link "Đến nội dung chính", ghi chú bản thử nghiệm ở Đăng ký/Đăng nhập): mở lại 11 trang chính, Unit 4, bài luyện, Unit khóa, Tập 2, đường dẫn sai; không trang nào lỗi, 375 px không cuộn ngang. F-16, F-17, F-18, F-20 vẫn chưa đạt (số đo cập nhật trong bảng).
+
 ### 5.1 Checklist màn hình và luồng
 
 | # | Màn hình / luồng | Thao tác | Kết quả |
@@ -121,11 +123,11 @@ Cách kiểm tra: mở bản xem trước, bấm thử từng nút và luồng �
 | F-13 | Đường dẫn sai | `/khong-co`, `/chuong-trinh/99` → trang "Không tìm thấy" có nút quay lại | Đạt |
 | F-14 | Màn 375 px | Không cuộn ngang ở 11 trang chính | Đạt |
 | F-15 | Nội dung SGK | Trang bài ghi rõ "Các bài và đáp án mẫu được tự biên soạn…, không phải nội dung hoặc đáp án chính thức của sách giáo khoa" | Đạt |
-| F-16 | Cỡ chữ học sinh ≥ 16 px (UX-001) | Chữ thân 14 px, nhãn ô nhập 13 px, link phụ 11 px | **Chưa đạt** |
-| F-17 | Nút ≥ 44 px (UX-001) | Nhiều nút 34–43 px (Ôn lại, Bắt đầu, Vào Unit, Mở menu…); link bài ở trang Tiến độ ~20 px | **Chưa đạt** |
-| F-18 | Tiêu đề trang | Trang khóa / sắp có / không tìm thấy không có thẻ `h1` | **Chưa đạt** |
+| F-16 | Cỡ chữ học sinh ≥ 16 px (UX-001) | Lần 2: vẫn còn chữ 9–15 px trên mọi trang (chữ thân 14 px, nhãn 13 px, nhãn phụ 9–11 px) | **Chưa đạt** |
+| F-17 | Nút ≥ 44 px (UX-001) | Nhiều nút 34–43 px (Ôn lại, Bắt đầu, Vào Unit, Mở menu…); link bài ở trang Tiến độ ~20 px. Lần 2: trang chủ còn 13 điều khiển dưới 44 px (Xem kết quả 34 px; Vào học, Tiếp tục học 40 px), trang Tiến độ 119 | **Chưa đạt** |
+| F-18 | Tiêu đề trang | Trang khóa / sắp có / không tìm thấy không có thẻ `h1` (lần 2 vẫn vậy) | **Chưa đạt** |
 | F-19 | Tương phản (WCAG AA) | Nút chính trắng trên `#2563eb` 5,2:1 đạt; link phụ `#64748b` trên nền `#f5f9ff` 4,50:1 (vừa đủ, chữ 11 px) | Đạt, sát ngưỡng |
-| F-20 | Bốn vai trò | Chưa có màn giáo viên, phụ huynh, quản trị (app thật và frontend có 4 vai trò) | **Chưa đạt** |
+| F-20 | Bốn vai trò | Chưa có màn giáo viên, phụ huynh, quản trị (app thật và frontend có 4 vai trò); lần 2 trang Đăng nhập vẫn chưa có chọn vai trò | **Chưa đạt** |
 
 ### 5.2 Prompt sửa trên Figma Make
 

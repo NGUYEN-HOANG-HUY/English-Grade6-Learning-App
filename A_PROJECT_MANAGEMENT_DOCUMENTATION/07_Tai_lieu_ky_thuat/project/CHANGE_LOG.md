@@ -27,6 +27,7 @@
 | 2026-12-09 | CR-001 — 4 kỹ năng và video theo lớp (app nhóm, WBS 1.3.2.5) | — → v0.x | CR-001 | Bảng `videos` (hệ thống/lớp, chỉ ẩn-hiện), API thêm/ẩn video, tab Nghe/Nói/Đọc/Viết, ghi âm trên trình duyệt, CSP `frame-src`/`media-src`; 15/15 test đạt | Người dùng (PO) |
 | 2026-12-16 | Khung frontend React (`C_APPLICATION_SOURCE/frontend`, WBS v2 1.2.3.7 / 1.2.3.3) + ADR-008 | — → v0.1 khung | CR-002 | React 19 + Vite 8 + Tailwind 4 + React Router 8, màu xanh nước biển – trắng; 12 trang chính, layout theo vai trò, 404; dữ liệu tĩnh, chưa nối API; typecheck, build, 25/25 test đạt | Người dùng; chờ nhóm duyệt ADR-008 |
 | 2026-12-16 | UIUX_Figma.md (BT03) — Figma Make, WBS v2 1.2.3.6 | dự thảo → dự thảo có link Make | CR-002 | Thêm link Figma Make (chính) cạnh link Figma Design (phụ); checklist bấm thử F-01…F-20 (16 đạt, trong đó tương phản link phụ sát ngưỡng; 4 chưa đạt: cỡ chữ, nút 44 px, h1 trang trạng thái, thiếu 3 vai trò) và prompt sửa trên Figma Make | Người dùng |
+| 2026-12-16 | UIUX_Figma.md (BT03) — Figma Make, WBS v2 1.2.3.6 (giao 1.4.1.1) | dự thảo có link Make → dự thảo, link mới | CR-002 | Đổi link Figma Make sang link chia sẻ mới (mở thẳng `/dang-ky`); bấm thử lại bản prototype đã cập nhật: các trang chính và luồng không lỗi, F-16, F-17, F-18, F-20 vẫn chưa đạt |
 
 ## Danh sách CR
 | Mã | Tiêu đề | Trạng thái | Phiên bản đích |
