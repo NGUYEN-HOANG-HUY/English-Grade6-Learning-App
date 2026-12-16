@@ -139,6 +139,7 @@ Dán lần lượt vào ô chat của Figma Make (cần đăng nhập tài kho�
 4. **F-20** — "Thêm ở trang Đăng nhập lựa chọn vai trò dùng thử: Học sinh, Giáo viên, Phụ huynh, Quản trị viên. Tạo trang chủ đơn giản cho từng vai trò cùng màu xanh – trắng: Giáo viên – lớp 6A, tiến độ cả lớp theo Unit, chi tiết từng học sinh; Phụ huynh – tiến độ tổng hợp của con (số Unit hoàn thành, điểm gần nhất), không xem bài làm chi tiết; Quản trị viên – tổng số tài khoản theo vai trò, khóa/mở tài khoản, liên kết phụ huynh với học sinh. Dữ liệu mẫu, không dùng tên học sinh thật."
 
 ### 5.3 Việc còn lại
+- 16/12/2026: frontend React đã dựng lại theo prototype này (mã gốc lấy từ sourcemap, lưu `G_Luu_Tru/figma-make-export/`). Bản React đã sửa F-16 (chữ ≥ 14 px, nhãn và ô nhập 16 px; chưa đạt 16 px cho mọi chữ thân), F-17, F-18 và thêm trang 3 vai trò (F-20). Bản Figma Make vẫn còn các lỗi này.
 - Sửa F-16 → F-20 trên Figma Make bằng các prompt ở 5.2, rồi bấm thử lại.
 - Thống nhất màu chính giữa Figma Make (`#2563eb`) và frontend React (`#1d4ed8`, ADR-008).
 - Connector Figma của tài khoản TV3 (gói Starter, ghế View) chưa đọc được file Make qua API; muốn lấy mã/thiết kế tự động cần chia sẻ file cho tài khoản này.

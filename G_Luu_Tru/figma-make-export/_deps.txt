@@ -1,0 +1,5 @@
+react
+scheduler
+react-dom
+lucide-react
+react-router
