@@ -3141,3 +3141,6 @@ input:not([type='checkbox'], [type='radio'], [type='range']),
 .role-table th, .role-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .role-table thead th { color: var(--muted); font-size: 14px; }
 .role-note { display: flex; gap: 8px; align-items: center; color: #475569; }
+.role-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.role-form .select { min-width: 260px; }
+.role-user { font-weight: 700; color: var(--text); }
