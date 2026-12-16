@@ -3,15 +3,17 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Người phụ trách | TV3 Nguyễn Hoàng Huy (UI/UX-QA) — WBS 1.3.4 Hệ thống thiết kế, 1.3.5 Prototype Figma |
-| Ngày | 09/12/2026 |
-| Nguồn | UX-001 Design System, UX-002 Wireframes, prototype HTML, ứng dụng thật tại `C_APPLICATION_SOURCE/app` |
-| Trạng thái | Dự thảo. Mục 1 chưa có dữ liệu. |
+| Ngày | 09/12/2026 · cập nhật 16/12/2026 (Figma Make, mục 5) |
+| Nguồn | UX-001 Design System, UX-002 Wireframes, prototype HTML, ứng dụng thật tại `C_APPLICATION_SOURCE/app`, Figma Make "Ứng dụng học tiếng Anh" |
+| Trạng thái | Dự thảo. Đã có link Figma Make và kết quả bấm thử (mục 5); còn lỗi cần sửa trên Figma Make. |
 
 ## 1. Figma Project Link
 
 | Hạng mục | Giá trị |
 |---|---|
-| Link Figma| [TV3 cần tạo rồi dán link vào đây.](https://www.figma.com/design/Y0XLDgye2U6tkhhIbFC51d/EngKid6-%E2%80%93-UI-UX--Nh%C3%B3m-02-QLDA-CNTT-?node-id=2-2&p=f&t=DDy5idUpY6TrZ7W9-0) |
+| Link Figma Make (prototype bấm được, chính) | [Ứng dụng học tiếng Anh – Figma Make](https://www.figma.com/make/VPipcBwecpAWj7KtINZnMQ/%E1%BB%A8ng-d%E1%BB%A5ng-h%E1%BB%8Dc-ti%E1%BA%BFng-Anh) — xem được không cần đăng nhập; sửa cần đăng nhập tài khoản chủ file |
+| Link Figma Design (phụ) | [EngKid6 – UI/UX (Nhóm 02 QLDA CNTT)](https://www.figma.com/design/Y0XLDgye2U6tkhhIbFC51d/EngKid6-%E2%80%93-UI-UX--Nh%C3%B3m-02-QLDA-CNTT-?node-id=2-2&p=f&t=DDy5idUpY6TrZ7W9-0) |
+| WBS v2 | 1.2.3.6 Thiết kế UI/UX (ScheduleID Q) — nhiệm vụ giao ghi mã 1.4.1.1, xem CR-002 |
 | Thay thế hiện có | Prototype HTML: `A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/design/prototype/index.html` (mở bằng trình duyệt). Ứng dụng chạy thật: `npm start` tại gốc repo, mở http://127.0.0.1:4100/ |
 | Việc cần làm | WBS 1.3.5 yêu cầu "Prototype Figma chạy được luồng chính; giáo viên thử và phản hồi". Cần dựng trên Figma theo mục 3–4 dưới đây. |
 
@@ -93,3 +95,48 @@ Xem `A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/design/UX-002_WIREF
 | 2 | Thông báo "Đã thêm video." vẫn còn sau khi đăng xuất và đăng nhập tài khoản khác, và che nút bên dưới | Xóa thông báo khi đổi phiên; đặt vị trí không che nút chính |
 | 3 | Tab kỹ năng xuống 2 hàng ở màn 390 px (Viết nằm riêng một hàng) | Cho 4 tab vừa một hàng hoặc dùng thanh cuộn ngang |
 | 4 | Trang chủ học sinh chưa có dạng bản đồ Unit như wireframe UX-002 §3 | Quyết định giữ dạng danh sách hay làm bản đồ khi dựng Figma |
+
+## 5. Figma Make — kiểm tra bấm thử (16/12/2026)
+
+Prototype "English 6 – Learn & Grow" trên Figma Make, chủ đạo xanh nước biển – trắng (`--primary #2563eb`, `--primary-dark #1d4ed8`, nền `#f5f9ff`), font Be Vietnam Pro. Chỉ có vai trò **học sinh**; tài khoản dùng thử bằng nút "Dùng tài khoản mẫu" (dữ liệu lưu trên trình duyệt).
+
+Cách kiểm tra: mở bản xem trước, bấm thử từng nút và luồng ở màn rộng và 375 px; một script mở 81 đường dẫn nội bộ (mọi trang chính, Unit 1–4 đủ hoạt động, Unit/Review bị khóa, Tập 2, đường dẫn sai) để tìm trang lỗi; đo cỡ chữ, chiều cao nút, tương phản. Console trình duyệt không có lỗi.
+
+### 5.1 Checklist màn hình và luồng
+
+| # | Màn hình / luồng | Thao tác | Kết quả |
+|---|---|---|---|
+| F-01 | Trang giới thiệu `/` | Menu, Bắt đầu học, Xem chương trình, Dùng thử; "Xem cả 12 chủ đề" ↔ "Thu gọn chủ đề" | Đạt |
+| F-02 | Đăng ký `/dang-ky` | Bấm Đăng ký khi để trống → báo lỗi từng ô bằng tiếng Việt; nút hiện/ẩn mật khẩu; link Đăng nhập | Đạt |
+| F-03 | Đăng nhập `/dang-nhap` | "Dùng tài khoản mẫu" → vào `/hoc`; link Đăng ký | Đạt (chưa bấm "Đặt lại dữ liệu mẫu", chưa thử đăng nhập bằng mật khẩu) |
+| F-04 | Trang chủ học sinh `/hoc` | Tiếp tục học, Vào học, Xem tiến độ, lộ trình Unit (hoàn thành / đang học / khóa), lịch sử gần đây | Đạt |
+| F-05 | Chương trình `/chuong-trinh`, Unit `/chuong-trinh/:n` | Mở Unit 1–4, 8 bài mỗi Unit (Getting Started → Project), các hoạt động theo `?hoat-dong=` | Đạt |
+| F-06 | Khóa nội dung | Mở thẳng URL Unit 5, 6 và Review 2 khi chưa đủ điều kiện → "Nội dung này chưa được mở khóa" | Đạt |
+| F-07 | Tập 2 | Unit 7–12, Review 4 → "Nội dung sắp có" | Đạt (chưa có nội dung Tập 2) |
+| F-08 | Review `/chuong-trinh/on-tap/1` | Mở được sau Unit 1–3; không chặn Unit kế tiếp | Đạt |
+| F-09 | Bài trắc nghiệm | Chọn đáp án (có `aria-pressed`), chuyển câu 1/2/3, lưu nháp, Nộp bài → trang kết quả có điểm, đáp án đúng, giải thích; Làm lại, Bài tiếp theo | Đạt |
+| F-10 | Lịch sử `/lich-su`, Từ vựng `/tu-vung`, Tiến độ `/tien-do` | Mở trang, các link kết quả và Unit dẫn tới trang đúng | Đạt (chưa bấm từng bộ lọc) |
+| F-11 | Tài khoản `/tai-khoan` | Hiện hồ sơ, mục tiêu học mỗi ngày, đổi mật khẩu thử nghiệm; Đăng xuất → `/dang-nhap` | Đăng xuất đạt (chưa thử lưu cài đặt, đổi mật khẩu) |
+| F-12 | Bảo vệ trang | Sau khi đăng xuất, mở `/hoc` → chuyển về `/dang-nhap` | Đạt |
+| F-13 | Đường dẫn sai | `/khong-co`, `/chuong-trinh/99` → trang "Không tìm thấy" có nút quay lại | Đạt |
+| F-14 | Màn 375 px | Không cuộn ngang ở 11 trang chính | Đạt |
+| F-15 | Nội dung SGK | Trang bài ghi rõ "Các bài và đáp án mẫu được tự biên soạn…, không phải nội dung hoặc đáp án chính thức của sách giáo khoa" | Đạt |
+| F-16 | Cỡ chữ học sinh ≥ 16 px (UX-001) | Chữ thân 14 px, nhãn ô nhập 13 px, link phụ 11 px | **Chưa đạt** |
+| F-17 | Nút ≥ 44 px (UX-001) | Nhiều nút 34–43 px (Ôn lại, Bắt đầu, Vào Unit, Mở menu…); link bài ở trang Tiến độ ~20 px | **Chưa đạt** |
+| F-18 | Tiêu đề trang | Trang khóa / sắp có / không tìm thấy không có thẻ `h1` | **Chưa đạt** |
+| F-19 | Tương phản (WCAG AA) | Nút chính trắng trên `#2563eb` 5,2:1 đạt; link phụ `#64748b` trên nền `#f5f9ff` 4,50:1 (vừa đủ, chữ 11 px) | Đạt, sát ngưỡng |
+| F-20 | Bốn vai trò | Chưa có màn giáo viên, phụ huynh, quản trị (app thật và frontend có 4 vai trò) | **Chưa đạt** |
+
+### 5.2 Prompt sửa trên Figma Make
+
+Dán lần lượt vào ô chat của Figma Make (cần đăng nhập tài khoản chủ file), mỗi lần bấm thử lại mục tương ứng:
+
+1. **F-16, F-17** — "Tăng cỡ chữ cho học sinh: chữ thân và nhãn ô nhập tối thiểu 16px, chữ phụ tối thiểu 14px. Mọi nút, link dạng nút, tab và ô chọn phải cao tối thiểu 44px trên cả điện thoại và máy tính. Giữ nguyên màu và bố cục."
+2. **F-18** — "Các trang 'Nội dung này chưa được mở khóa', 'Nội dung sắp có' và 'Không tìm thấy' phải dùng thẻ h1 cho tiêu đề và đặt tiêu đề tab trình duyệt tương ứng."
+3. **F-19** — "Đổi màu chữ phụ (#64748b) thành #475569 để tương phản trên nền #f5f9ff đạt trên 4.5:1 rõ ràng."
+4. **F-20** — "Thêm ở trang Đăng nhập lựa chọn vai trò dùng thử: Học sinh, Giáo viên, Phụ huynh, Quản trị viên. Tạo trang chủ đơn giản cho từng vai trò cùng màu xanh – trắng: Giáo viên – lớp 6A, tiến độ cả lớp theo Unit, chi tiết từng học sinh; Phụ huynh – tiến độ tổng hợp của con (số Unit hoàn thành, điểm gần nhất), không xem bài làm chi tiết; Quản trị viên – tổng số tài khoản theo vai trò, khóa/mở tài khoản, liên kết phụ huynh với học sinh. Dữ liệu mẫu, không dùng tên học sinh thật."
+
+### 5.3 Việc còn lại
+- Sửa F-16 → F-20 trên Figma Make bằng các prompt ở 5.2, rồi bấm thử lại.
+- Thống nhất màu chính giữa Figma Make (`#2563eb`) và frontend React (`#1d4ed8`, ADR-008).
+- Connector Figma của tài khoản TV3 (gói Starter, ghế View) chưa đọc được file Make qua API; muốn lấy mã/thiết kế tự động cần chia sẻ file cho tài khoản này.
