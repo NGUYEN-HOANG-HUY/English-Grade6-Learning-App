@@ -3,7 +3,10 @@
 Khung giao diện LinguaFlow cho WBS v2 **1.2.3.7 Khởi tạo dự án** (nhiệm vụ 1.3.3.2 "Chuẩn bị Frontend website" của TV3, xem [CR-002](../../A_PROJECT_MANAGEMENT_DOCUMENTATION/07_Tai_lieu_ky_thuat/project/CR-002_FRONTEND_TASK_MAPPING.md)).
 Giao diện được dựng lại từ prototype Figma Make "English 6 – Learn & Grow" (link trong [UIUX_Figma.md](../../G_Luu_Tru/docs/BT03_PhanTich_ThietKe/BT03_PhanTich_ThietKe/UIUX_Figma.md)): mã nguồn gốc lấy từ sourcemap của bản xem trước, lưu ở `G_Luu_Tru/figma-make-export/`; ảnh và âm thanh mẫu ở `public/`.
 **Đã nối API (giai đoạn 1):** đăng nhập, đăng xuất, đổi mật khẩu và 3 trang Giáo viên, Phụ huynh, Quản trị gọi API của `../app` (cổng 4100) qua proxy `/api`.
-**Chưa nối:** phần học của học sinh vẫn dùng học liệu mẫu trong `localStorage` và bộ chấm mẫu (xem Quy tắc 2), vì học liệu Figma khác học liệu của app; cần CR riêng để chọn nguồn học liệu.
+**Giai đoạn 2 (hướng A: học liệu của app), bước 2.1:** học sinh đăng nhập bằng tài khoản trường thấy Trang chủ (`/hoc`) và Chương trình (`/chuong-trinh`) lấy từ `/api/state`: 16 Unit chia theo học kỳ, trạng thái Hoàn thành/Đã mở/Đã khóa theo quy tắc của server (làm đúng 3/3 ở các Unit trước trong học kỳ), Unit giáo viên đã giao. **Bước 2.2:** trang Unit (`/chuong-trinh/:id`) có Từ vựng, Ngữ pháp, Bài đọc và 3 câu kiểm tra; đáp án gửi `POST /api/submit`, server chấm và trả lời giải thích từng câu (ADR-003); đúng 3/3 thì Unit kế trong học kỳ mở.
+**Bước 2.3:** Tiến độ (`/tien-do`: theo học kỳ và từng Unit, số lượt làm, điểm cao nhất) và Lịch sử (`/lich-su`: 50 lượt nộp gần nhất) đọc `history` của `/api/state`.
+**Bước 2.4:** trang Unit có thêm "Luyện tập thêm" (`POST /api/practice`, không tính điểm) và "Bài tập" Unit 1 (`POST /api/exercise`, nhập đáp án dạng chữ hoặc số ngăn bởi `|`); server chấm và giải thích. Lịch sử có thêm bảng lượt luyện tập (`practiceHistory`).
+**Chưa nối:** tài khoản mẫu vẫn dùng học liệu Figma trong `localStorage` và bộ chấm mẫu (Quy tắc 2). Với tài khoản trường, Từ vựng và trang chi tiết kết quả `/lich-su/:id` vẫn là trang Figma rỗng; sổ học tập (`/api/journal`), gia sư AI và video chưa có trên giao diện mới.
 
 ## Technology Stack
 
@@ -59,6 +62,7 @@ frontend/
     ├── api.js               # Gọi API app 4100 qua /api, bản đồ vai trò → trang
     ├── session.jsx, store.jsx, demo-auth.js # Phiên học sinh (máy chủ hoặc tài khoản mẫu), dữ liệu học (localStorage)
     ├── role-pages.jsx       # Giáo viên, Phụ huynh, Quản trị đọc /api/state (thêm ngoài Figma)
+    ├── school.jsx           # Trang chủ, Chương trình, Unit của học sinh tài khoản trường, đọc /api/state
     └── App.test.tsx         # Test route, vai trò, h1, bộ chấm mẫu
 ```
 
